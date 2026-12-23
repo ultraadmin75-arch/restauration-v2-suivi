@@ -53,10 +53,8 @@ h1{font-size:clamp(30px,5vw,48px);display:flex;align-items:center;gap:.32em}.log
 .gen{flex-direction:row;align-items:center;margin-top:28px;width:100%}.gen .tx{padding:18px 20px}.gen .pd{margin:0;padding:0 20px 0 0}
 main>.gen+.gen{margin-top:12px}.fl{color:var(--mut)}.fl svg{width:18px;height:18px}
 .back{display:flex;align-items:center;gap:4px;color:var(--blue);min-height:44px;margin:-14px 0 6px -5px;font-size:17px}.back svg{width:20px;height:20px}
-.vb{aspect-ratio:16/10;margin:10px 10px 0;border-radius:11px;background:#f5f5f7;color:#b3b3ba;display:grid;place-items:center;overflow:hidden}.vb>svg{width:26px;height:26px}
-.vb.plein{display:flex;place-items:stretch;flex-direction:column;gap:6px;background:none;color:var(--ink)}.vb i{font-style:normal;font-size:14px;line-height:1.35;border-radius:3px 9px 9px 9px;padding:7px 10px;background:#fff1a8;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;flex:none}
+.vb{display:flex;flex-direction:column;gap:6px;margin-top:8px}.vb i{font-style:normal;font-size:14px;line-height:1.35;border-radius:3px 9px 9px 9px;padding:7px 10px;background:#fff1a8;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;flex:none}
 .vb .n1{background:#d3e9ff}.vb .n2{background:#d6f3dc}.vb .n3{background:#ffdfe6}.vb .n4{background:#e9defd}.vb .fini{background:#eeeef1;color:#55555c}
-.bdd .g{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
 .mq{display:inline-flex;flex-wrap:wrap;gap:6px}.mq>span{display:inline-flex;align-items:center;gap:5px;border-radius:99px;font-size:13.5px;font-weight:600;line-height:1.3;padding:4px 11px 4px 7px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .mq svg{width:15px;height:15px;flex:none}.mj{background:#ffd84d}.mj svg{color:#8a6500}.mf{background:#eeeef1}.mf svg{color:var(--ok)}
 .card{position:relative}.card>.mq{position:absolute;top:10px;right:10px;left:10px;justify-content:flex-end}.card>.mq>span{box-shadow:0 2px 8px #00000038}.card>.mq .mf{background:#fff}
@@ -147,7 +145,7 @@ const cpt=l=>l.reduce((a,e)=>{const w=reste(e);return[a[0]+w,a[1]+notes(e).lengt
 const pied=(e,m=true)=>{const s=stat(e);return`<span class="pd"><span class="pill ${s}">${ST[s][2]}${ST[s][0]}</span>${m?marques(...cpt([e])):''}</span>`};
 // Deux vues, mêmes gestes : les écrans du logiciel, et le tableau de travail sur la base de données.
 function voir(v){if(v===vue)return;vue=v;E=bdd()?CARTES:ECRANS;f='tout';$('#q').value='';$('#titre').textContent=bdd()?BDD:'Suivi restauration V2';$('#retour').hidden=!bdd();$('#q').placeholder=bdd()?'Chercher une carte ou un post-it':'Chercher un écran ou un post-it';document.body.classList.toggle('bdd',bdd());draw();scrollTo({top:0,behavior:'instant'})}
-const apercu=e=>{const l=notes(e);return`<span class="vb${l.length?' plein':''}">${l.length?l.slice(0,3).map(n=>`<i class="${teinte(n.a)}${fait(n)?' fini':''}">${esc(String(n.t).slice(0,110))}</i>`).join(''):P}</span>`};
+const apercu=e=>{const l=notes(e);return l.length?`<span class="vb">${l.slice(0,2).map(n=>`<i class="${teinte(n.a)}${fait(n)?' fini':''}">${esc(String(n.t).slice(0,110))}</i>`).join('')}</span>`:''};
 function draw(){
  const n={tout:E.length,ok:0,cours:0,non:0};E.forEach(e=>n[stat(e)]++);const m=mots();
  $('#jauge').innerHTML=SK.map(k=>n[k]?`<i class="${k}" style="flex:${n[k]}"></i>`:'').join('');
@@ -156,8 +154,8 @@ function draw(){
  $('#zones').innerHTML=SEC.map(([k,t,q])=>{const l=E.filter(q);return`<button data-z="${k}"><b>${esc(t)}<span>${l.filter(e=>stat(e)==='ok').length}/${l.length}</span></b><span class="pts" aria-hidden="true">${l.map(e=>`<i class="${stat(e)}"></i>`).join('')}</span>${marques(...cpt(l),true)}</button>`}).join('');
  $('#seg').innerHTML=['tout',...SK].map(k=>`<button data-f="${k}" aria-pressed="${f===k}">${k==='tout'?'Tous':ST[k][1]} <span>${n[k]}</span></button>`).join('');
  const G=tete();let h=voit(G,m)?`<button class="card gen" data-o="${G.id}"><span class="tx"><b>${bdd()?'Idées générales':'Toute l’application'}</b><small>${bdd()?'Pour ce qui concerne toute la base, pas une carte précise':'Pour les idées qui ne concernent pas un écran précis'}</small></span>${pied(G)}</button>`:'';
- if(!bdd()&&(f==='tout'&&!m.length)){h+=`<button class="card gen" data-v="bdd"><span class="tx"><b>${BDD}</b><small>Le tableau de travail : une carte vierge par écran</small></span><span class="pd">${marques(...cpt([GENB,...CARTES]))}<span class="fl">${D}</span></span></button>`}
- for(const [k,t,q] of SEC){const l=E.filter(e=>q(e)&&voit(e,m));if(l.length)h+=`<section class="sec" id="${k}"><h2>${esc(t)}<span>${l.length} ${bdd()?'carte':'écran'}${l.length>1?'s':''}</span></h2><div class="g">${l.map(e=>`<button class="card" data-o="${esc(e.id)}">${bdd()?apercu(e):`<img loading="lazy" src="captures/mini/${esc(e.id)}.webp" alt="" width="560" height="350">${marques(...cpt([e]))}`}<span class="tx"><small>${esc(bdd()?e.chemin.slice(1,-1).join(' › '):par(e))}</small><b>${esc(nom(e))}</b>${pied(e,bdd())}</span></button>`).join('')}</div></section>`}
+ if(!bdd()&&(f==='tout'&&!m.length)){h+=`<button class="card gen" data-v="bdd"><span class="tx"><b>${BDD}</b><small>Le tableau de travail : une carte par écran</small></span><span class="pd">${marques(...cpt([GENB,...CARTES]))}<span class="fl">${D}</span></span></button>`}
+ for(const [k,t,q] of SEC){const l=E.filter(e=>q(e)&&voit(e,m));if(l.length)h+=`<section class="sec" id="${k}"><h2>${esc(t)}<span>${l.length} ${bdd()?'carte':'écran'}${l.length>1?'s':''}</span></h2><div class="g">${l.map(e=>`<button class="card" data-o="${esc(e.id)}"><img loading="lazy" src="captures/mini/${esc(e.src||e.id)}.webp" alt="" width="560" height="350">${marques(...cpt([e]))}<span class="tx"><small>${esc(bdd()?e.chemin.slice(1,-1).join(' › '):par(e))}</small><b>${esc(nom(e))}</b>${bdd()?apercu(e):''}${pied(e,false)}</span></button>`).join('')}</div></section>`}
  $('#main').innerHTML=h||'<p class="vide">Rien ici pour l’instant.</p>';etat()}
 
 const haut=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
