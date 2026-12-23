@@ -66,7 +66,7 @@ dialog{border:0;padding:0;color:inherit;background:#fff}dialog::backdrop{backgro
 .note.n1{background:#d3e9ff}.note.n2{background:#d6f3dc}.note.n3{background:#ffdfe6}.note.n4{background:#e9defd}
 .note textarea{width:100%;border:0;background:none;resize:none;display:block;outline:0;min-height:52px;overflow:hidden;padding:0;line-height:1.45}
 .note:focus-within{outline:2px solid #0000003d}
-.note div{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#4d4d52;min-height:36px}.note div button{width:44px;height:36px;display:grid;place-items:center;margin-right:-10px}.note div svg{width:12px;height:12px}
+.note div{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#4d4d52;min-height:36px}.note div button{width:44px;height:36px;display:grid;place-items:center;margin-right:-10px}.note div svg{width:12px;height:12px}.note div span{flex:1}.note div .cp{width:auto;min-width:74px;height:36px;padding:0 12px;margin:0 6px 0 8px;border-radius:99px;background:#ffffffa6;color:#1d1d1f;font-weight:600;font-size:14px;text-align:center}.note div .cp:hover{background:#fff}
 #co{width:min(420px,92vw);border-radius:22px;padding:30px}#co h2{font-size:26px}#co p{color:var(--mut);margin:8px 0 18px}
 #co label{display:block;font-size:14px;font-weight:500;margin-bottom:14px}#co input{display:block;width:100%;height:48px;border:1px solid #b9b9c0;border-radius:12px;padding:0 14px;margin-top:6px;background:#fff}
 #co button{width:100%;height:50px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;text-align:center}#co .e{color:var(--ko);margin:0 0 14px}
@@ -125,7 +125,7 @@ function draw(){
  $('#main').innerHTML=h||'<p class="vide">Rien ici pour l’instant.</p>';etat()}
 
 const haut=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
-function elNote(id){const d=document.createElement('div');d.dataset.id=id;d.innerHTML=`<textarea id="${id}" maxlength="${MAX}" rows="2" aria-label="Texte du post-it" placeholder="Écrire un post-it…"></textarea><div><span></span><button data-del aria-label="Supprimer ce post-it">${X}</button></div>`;return d}
+function elNote(id){const d=document.createElement('div');d.dataset.id=id;d.innerHTML=`<textarea id="${id}" maxlength="${MAX}" rows="2" aria-label="Texte du post-it" placeholder="Écrire un post-it…"></textarea><div><span></span><button class="cp" data-cp>Copier</button><button data-del aria-label="Supprimer ce post-it">${X}</button></div>`;return d}
 const nid=()=>'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
 // Met à jour les post-it sans jamais toucher à celui qu'on est en train d'écrire.
 function majNotes(){const z=$('#notes');if(!z)return;const l=notes(open);if(T.has(neuf))neuf=null;
@@ -135,6 +135,10 @@ function majNotes(){const z=$('#notes');if(!z)return;const l=notes(open);if(T.ha
   if(z.children[i]!==d&&!(z.contains(act)&&d.contains(act)))z.insertBefore(d,z.children[i]||null);
   const x=l.find(n=>n.id===id),t=d.querySelector('textarea');d.className='note '+teinte(x?x.a:moi?.nom)+(x?'':' neuf');d.lastChild.hidden=!x;
   if(x){if(t!==act&&t.value!==x.t)t.value=x.t;d.querySelector('span').textContent=[x.a,quand(x.c)+(x.m-x.c>12e4?', modifié':'')].filter(Boolean).join(' · ')}haut(t)})}
+// Le texte copié dit toujours de quel écran il vient.
+async function copier(b){const id=b.closest('.note').dataset.id,v=T.get(id)?.v;if(!v)return;const t=`Nouvelle modification et remarque pour : ${open.chemin.join(' › ')}\n\n${v.t}`;let ok=true;
+ try{await navigator.clipboard.writeText(t)}catch(_){const z=document.createElement('textarea');z.value=t;z.style.cssText='position:fixed;opacity:0';$('#dlg').append(z);z.select();ok=document.execCommand('copy');z.remove()}
+ if(!ok)return dire('La copie n’a pas marché. Sélectionnez le texte à la main.');b.textContent='Copié';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copier',2000)}
 function majStat(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===stat(open)))}
 function fiche(){const e=open;neuf=null;$('#dlg').innerHTML=`<div class="d"><div class="big">${e===GEN?'<p style="color:var(--mut)">Notez ici tout ce qui concerne l’ensemble du logiciel.</p>':`<img src="captures/${esc(e.id)}.jpg" alt="Capture de l’écran ${esc(e.chemin.join(', '))}">`}</div><div class="side">
  <div class="outils"><button class="ic" data-n="-1" aria-label="Écran précédent">${G}</button><button class="ic" data-n="1" aria-label="Écran suivant">${D}</button><div class="etat"></div><button class="ic" data-x aria-label="Fermer">${X}</button></div>
@@ -169,6 +173,7 @@ document.addEventListener('click',ev=>{if(ev.target===$('#dlg'))return $('#dlg')
  else if(d.f){f=d.f;draw()}
  else if(d.s){if(d.s!==stat(open))poser('statut|'+open.id,{e:open.id,v:{s:d.s,a:moi?.nom||'',m:Date.now()}},true);majStat()}
  else if('plus' in d){if(!neuf)neuf=nid();majNotes();const t=document.getElementById(neuf);t.focus();t.scrollIntoView({block:'nearest'})}
+ else if('cp' in d)copier(b);
  else if('del' in d){const id=b.closest('.note').dataset.id,x=T.get(id);b.closest('.note').remove();poser(id,{sup:1},true);majNotes();dire('Post-it supprimé',()=>{poser(id,x,true);if(open)majNotes();draw()})}});
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='q')return draw();const n=t.closest?.('.note');if(!n)return;haut(t);const id=n.dataset.id,v=T.get(id)?.v;if(!v&&!t.value.trim())return;
  if(t.value.length>=MAX)dire('Ce post-it est plein. Continuez dans un nouveau.');
