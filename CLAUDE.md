@@ -10,3 +10,7 @@
 ## Refaire les captures
 
 `python3 outils/captures.py CHEMIN/logiciel-restauration-v2/index.html` (Python, Playwright, Pillow). Un nouvel écran s'ajoute dans la liste `E` du script. L'identifiant vient du nom de l'écran : si un écran est renommé, ses post-it restent sous l'ancien identifiant dans le Sheet et doivent être déplacés.
+
+## Navigation de la page
+
+Accueil (`location.hash` vide), une vue par rubrique (`#rubrique-salle`), un écran ou un retour global ouvert (`#identifiant`). Le logo et « Toutes les rubriques » ramènent à l'accueil. Les icônes sont dessinées dans `IC` (index.html), aux couleurs des modules du logiciel.
