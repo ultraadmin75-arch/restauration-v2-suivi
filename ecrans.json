@@ -1,0 +1,1329 @@
+[
+ {
+  "id": "accueil",
+  "groupe": "accueil",
+  "module": "",
+  "chemin": [
+   "Accueil"
+  ]
+ },
+ {
+  "id": "accueil-deleguer-une-tache",
+  "groupe": "accueil",
+  "module": "",
+  "chemin": [
+   "Accueil",
+   "Déléguer une tâche"
+  ]
+ },
+ {
+  "id": "accueil-remettre-a-plus-tard",
+  "groupe": "accueil",
+  "module": "",
+  "chemin": [
+   "Accueil",
+   "Remettre à plus tard"
+  ]
+ },
+ {
+  "id": "accueil-preparer-une-reclamation",
+  "groupe": "accueil",
+  "module": "",
+  "chemin": [
+   "Accueil",
+   "Préparer une réclamation"
+  ]
+ },
+ {
+  "id": "modules",
+  "groupe": "modules",
+  "module": "",
+  "chemin": [
+   "Modules"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-suivi",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Suivi"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-outils",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Outils"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-outils-ecran-de-caisse",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Outils",
+   "Écran de caisse"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-outils-ecran-de-caisse-encaisser",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Outils",
+   "Écran de caisse",
+   "Encaisser"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-outils-plan-de-salle-et-reservations",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Outils",
+   "Plan de salle et réservations"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-outils-ouverture-et-cloture",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Outils",
+   "Ouverture et clôture"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-outils-ouverture-et-cloture-cloturer-la-caisse",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Outils",
+   "Ouverture et clôture",
+   "Clôturer la caisse"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-outils-tickets-du-jour",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Outils",
+   "Tickets du jour"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-base",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Base"
+  ]
+ },
+ {
+  "id": "modules-salle-encaissement-reglages",
+  "groupe": "modules",
+  "module": "caisse",
+  "chemin": [
+   "Modules",
+   "Salle & encaissement",
+   "Réglages"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-suivi",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Suivi"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-outils",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Outils"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-outils-ecran-cuisine",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Outils",
+   "Écran cuisine"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-outils-ecran-cuisine-il-ny-en-a-plus",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Outils",
+   "Écran cuisine",
+   "Il n’y en a plus"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-outils-pertes-et-casse",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Outils",
+   "Pertes et casse"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-outils-pertes-et-casse-detail-du-mois",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Outils",
+   "Pertes et casse",
+   "Détail du mois"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-outils-fiches-techniques",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Outils",
+   "Fiches techniques"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-outils-releves-haccp-et-dlc",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Outils",
+   "Relevés HACCP et DLC"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-base",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Base"
+  ]
+ },
+ {
+  "id": "modules-cuisine-hygiene-reglages",
+  "groupe": "modules",
+  "module": "cuisine",
+  "chemin": [
+   "Modules",
+   "Cuisine & hygiène",
+   "Réglages"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-suivi",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Suivi"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-plats-et-menus",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Plats et menus"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-affichage-ecran-et-papier",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Affichage écran et papier"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-affichage-ecran-et-papier-affiche-papier",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Affichage écran et papier",
+   "Affiche papier"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-affichage-ecran-et-papier-ecran-plein",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Affichage écran et papier",
+   "Écran plein"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-borne-de-commande",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Borne de commande"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-click-collect-et-livraison",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Click & collect et livraison"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-site-qr-codes-et-roue",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Site, QR codes et roue"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-site-qr-codes-et-roue-inscription-a-la-fidelite",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Site, QR codes et roue",
+   "Inscription à la fidélité"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-site-qr-codes-et-roue-roue",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Site, QR codes et roue",
+   "Roue"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-outils-ajouter-un-outil",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Outils",
+   "Ajouter un outil"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-base",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Base"
+  ]
+ },
+ {
+  "id": "modules-menu-commandes-clients-reglages",
+  "groupe": "modules",
+  "module": "carte",
+  "chemin": [
+   "Modules",
+   "Menu & commandes clients",
+   "Réglages"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-suivi",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Suivi"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-liste-de-courses-urgente",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Liste de courses urgente"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-integration-achat",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Intégration achat"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-liste-automatique",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "Liste automatique"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-liste-manuelle",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "Liste manuelle"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-premiere-liste",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "Première liste"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-ajouter-un-produit",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "Ajouter un produit"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-anciennes-listes",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "Anciennes listes"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-liste-en-magasin",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "Liste en magasin"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-envoyer-la-commande",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "Envoyer la commande"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-creer-ou-modifier-une-liste-e-mails-prepares",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Créer ou modifier une liste",
+   "E-mails préparés"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-inventaire-et-comptage",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Inventaire et comptage"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-listes-creees-et-tournees",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Listes créées et tournées"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-outils-listes-creees-et-tournees-liste-ouverte",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Outils",
+   "Listes créées et tournées",
+   "Liste ouverte"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-base",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Base"
+  ]
+ },
+ {
+  "id": "modules-achats-stocks-reglages",
+  "groupe": "modules",
+  "module": "achats",
+  "chemin": [
+   "Modules",
+   "Achats & stocks",
+   "Réglages"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-suivi",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Suivi"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-outils",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Outils"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-outils-personnel-et-codes",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Outils",
+   "Personnel et codes"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-outils-roles-et-droits",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Outils",
+   "Rôles et droits"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-outils-appareils",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Outils",
+   "Appareils"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-outils-planning-et-pointage",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Outils",
+   "Planning et pointage"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-outils-journal-des-connexions",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Outils",
+   "Journal des connexions"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-base",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Base"
+  ]
+ },
+ {
+  "id": "modules-equipe-acces-reglages",
+  "groupe": "modules",
+  "module": "equipe",
+  "chemin": [
+   "Modules",
+   "Équipe & accès",
+   "Réglages"
+  ]
+ },
+ {
+  "id": "modules-clients-fidelite",
+  "groupe": "modules",
+  "module": "fidelite",
+  "chemin": [
+   "Modules",
+   "Clients & fidélité"
+  ]
+ },
+ {
+  "id": "modules-finance",
+  "groupe": "modules",
+  "module": "finance",
+  "chemin": [
+   "Modules",
+   "Finance"
+  ]
+ },
+ {
+  "id": "base-ingredients",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Ingrédients"
+  ]
+ },
+ {
+  "id": "base-ingredients-fiche-infos-de-base",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Ingrédients",
+   "Fiche",
+   "Infos de base"
+  ]
+ },
+ {
+  "id": "base-ingredients-fiche-toutes-les-infos",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Ingrédients",
+   "Fiche",
+   "Toutes les infos"
+  ]
+ },
+ {
+  "id": "base-ingredients-fiche-menu",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Ingrédients",
+   "Fiche",
+   "Menu"
+  ]
+ },
+ {
+  "id": "base-ingredients-fiche-achats",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Ingrédients",
+   "Fiche",
+   "Achats"
+  ]
+ },
+ {
+  "id": "base-ingredients-fiche-cuisine",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Ingrédients",
+   "Fiche",
+   "Cuisine"
+  ]
+ },
+ {
+  "id": "base-fournitures",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournitures"
+  ]
+ },
+ {
+  "id": "base-fournitures-fiche-infos-de-base",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournitures",
+   "Fiche",
+   "Infos de base"
+  ]
+ },
+ {
+  "id": "base-fournitures-fiche-toutes-les-infos",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournitures",
+   "Fiche",
+   "Toutes les infos"
+  ]
+ },
+ {
+  "id": "base-fournitures-fiche-achats",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournitures",
+   "Fiche",
+   "Achats"
+  ]
+ },
+ {
+  "id": "base-fournitures-fiche-cuisine",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournitures",
+   "Fiche",
+   "Cuisine"
+  ]
+ },
+ {
+  "id": "base-plats",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats"
+  ]
+ },
+ {
+  "id": "base-plats-fiche-infos-de-base",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats",
+   "Fiche",
+   "Infos de base"
+  ]
+ },
+ {
+  "id": "base-plats-fiche-toutes-les-infos",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats",
+   "Fiche",
+   "Toutes les infos"
+  ]
+ },
+ {
+  "id": "base-plats-fiche-menu",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats",
+   "Fiche",
+   "Menu"
+  ]
+ },
+ {
+  "id": "base-plats-fiche-salle",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats",
+   "Fiche",
+   "Salle"
+  ]
+ },
+ {
+  "id": "base-plats-fiche-cuisine",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats",
+   "Fiche",
+   "Cuisine"
+  ]
+ },
+ {
+  "id": "base-plats-fiche-achats",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats",
+   "Fiche",
+   "Achats"
+  ]
+ },
+ {
+  "id": "base-plats-fiche-clients-a-decouvrir",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Plats",
+   "Fiche",
+   "Clients (à découvrir)"
+  ]
+ },
+ {
+  "id": "base-menus",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Menus"
+  ]
+ },
+ {
+  "id": "base-menus-fiche-infos-de-base",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Menus",
+   "Fiche",
+   "Infos de base"
+  ]
+ },
+ {
+  "id": "base-menus-fiche-toutes-les-infos",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Menus",
+   "Fiche",
+   "Toutes les infos"
+  ]
+ },
+ {
+  "id": "base-menus-fiche-menu",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Menus",
+   "Fiche",
+   "Menu"
+  ]
+ },
+ {
+  "id": "base-menus-fiche-salle",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Menus",
+   "Fiche",
+   "Salle"
+  ]
+ },
+ {
+  "id": "base-menus-fiche-achats",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Menus",
+   "Fiche",
+   "Achats"
+  ]
+ },
+ {
+  "id": "base-fournisseurs",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournisseurs"
+  ]
+ },
+ {
+  "id": "base-fournisseurs-fiche-infos-de-base",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournisseurs",
+   "Fiche",
+   "Infos de base"
+  ]
+ },
+ {
+  "id": "base-fournisseurs-fiche-toutes-les-infos",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournisseurs",
+   "Fiche",
+   "Toutes les infos"
+  ]
+ },
+ {
+  "id": "base-fournisseurs-fiche-achats",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournisseurs",
+   "Fiche",
+   "Achats"
+  ]
+ },
+ {
+  "id": "base-fournisseurs-fiche-finance-a-decouvrir",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournisseurs",
+   "Fiche",
+   "Finance (à découvrir)"
+  ]
+ },
+ {
+  "id": "base-personnel",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Personnel"
+  ]
+ },
+ {
+  "id": "base-personnel-fiche",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Personnel",
+   "Fiche"
+  ]
+ },
+ {
+  "id": "base-clients",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Clients"
+  ]
+ },
+ {
+  "id": "base-clients-fiche-infos-de-base",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Clients",
+   "Fiche",
+   "Infos de base"
+  ]
+ },
+ {
+  "id": "base-clients-fiche-toutes-les-infos",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Clients",
+   "Fiche",
+   "Toutes les infos"
+  ]
+ },
+ {
+  "id": "base-clients-fiche-menu",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Clients",
+   "Fiche",
+   "Menu"
+  ]
+ },
+ {
+  "id": "base-clients-fiche-salle",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Clients",
+   "Fiche",
+   "Salle"
+  ]
+ },
+ {
+  "id": "base-clients-fiche-clients-a-decouvrir",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Clients",
+   "Fiche",
+   "Clients (à découvrir)"
+  ]
+ },
+ {
+  "id": "base-appareils",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Appareils"
+  ]
+ },
+ {
+  "id": "base-appareils-fiche",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Appareils",
+   "Fiche"
+  ]
+ },
+ {
+  "id": "base-depenses-exceptionnelles",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Dépenses exceptionnelles"
+  ]
+ },
+ {
+  "id": "base-depenses-exceptionnelles-fiche-infos-de-base",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Dépenses exceptionnelles",
+   "Fiche",
+   "Infos de base"
+  ]
+ },
+ {
+  "id": "base-depenses-exceptionnelles-fiche-toutes-les-infos",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Dépenses exceptionnelles",
+   "Fiche",
+   "Toutes les infos"
+  ]
+ },
+ {
+  "id": "base-depenses-exceptionnelles-fiche-achats",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Dépenses exceptionnelles",
+   "Fiche",
+   "Achats"
+  ]
+ },
+ {
+  "id": "base-depenses-exceptionnelles-fiche-finance-a-decouvrir",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Dépenses exceptionnelles",
+   "Fiche",
+   "Finance (à découvrir)"
+  ]
+ },
+ {
+  "id": "base-nouvelle-famille",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Nouvelle famille"
+  ]
+ },
+ {
+  "id": "base-nouveau-type-de-fiche",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Nouveau type de fiche"
+  ]
+ },
+ {
+  "id": "base-parametrage-des-fiches",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Paramétrage des fiches"
+  ]
+ },
+ {
+  "id": "compte",
+  "groupe": "compte",
+  "module": "",
+  "chemin": [
+   "Compte"
+  ]
+ },
+ {
+  "id": "postes-caisse-qui-etes-vous",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Caisse",
+   "Qui êtes-vous ?"
+  ]
+ },
+ {
+  "id": "postes-caisse-code-personnel",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Caisse",
+   "Code personnel"
+  ]
+ },
+ {
+  "id": "postes-caisse-poste-ouvert",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Caisse",
+   "Poste ouvert"
+  ]
+ },
+ {
+  "id": "postes-ecran-cuisine-poste-ouvert",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Écran cuisine",
+   "Poste ouvert"
+  ]
+ },
+ {
+  "id": "postes-tablette-reserve-choix-du-module",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Tablette réserve",
+   "Choix du module"
+  ]
+ },
+ {
+  "id": "postes-tablette-reserve-poste-ouvert",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Tablette réserve",
+   "Poste ouvert"
+  ]
+ },
+ {
+  "id": "postes-tablette-reserve-base",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Tablette réserve",
+   "Base"
+  ]
+ },
+ {
+  "id": "postes-ecran-de-salle",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Écran de salle"
+  ]
+ },
+ {
+  "id": "postes-borne-dentree",
+  "groupe": "postes",
+  "module": "",
+  "chemin": [
+   "Postes",
+   "Borne d’entrée"
+  ]
+ }
+]
