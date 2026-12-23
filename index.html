@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:light;--ink:#1d1d1f;--mut:#63636a;--bg:#f5f5f7;--line:#dcdce1;--ok:#1a7f3c;--co:#b25a00;--ko:#c9211e;--blue:#0066cc}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}#main{scroll-margin-top:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.47 -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.02em;line-height:1.1;font-weight:600}
 button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
@@ -57,6 +57,12 @@ main>.gen+.gen{margin-top:12px}.fl{color:var(--mut)}.fl svg{width:18px;height:18
 .vb.plein{display:flex;place-items:stretch;flex-direction:column;gap:6px;background:none;color:var(--ink)}.vb i{font-style:normal;font-size:14px;line-height:1.35;border-radius:3px 9px 9px 9px;padding:7px 10px;background:#fff1a8;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;flex:none}
 .vb .n1{background:#d3e9ff}.vb .n2{background:#d6f3dc}.vb .n3{background:#ffdfe6}.vb .n4{background:#e9defd}.vb .fini{background:#eeeef1;color:#55555c}
 .bdd .g{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.mq{display:inline-flex;flex-wrap:wrap;gap:6px}.mq>span{display:inline-flex;align-items:center;gap:5px;border-radius:99px;font-size:13.5px;font-weight:600;line-height:1.3;padding:4px 11px 4px 7px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mq svg{width:15px;height:15px;flex:none}.mj{background:#ffd84d}.mj svg{color:#8a6500}.mf{background:#eeeef1}.mf svg{color:var(--ok)}
+.card{position:relative}.card>.mq{position:absolute;top:10px;right:10px;left:10px;justify-content:flex-end}.card>.mq>span{box-shadow:0 2px 8px #00000038}.card>.mq .mf{background:#fff}
+.zones .mq>span{font-size:13px;padding:2px 9px 2px 5px}
+.pi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pi button{min-height:44px;border-radius:99px;background:#fff;padding:0 16px 0 11px;display:inline-flex;align-items:center;gap:7px;font-size:15px;transition:background .15s}.pi b{font-weight:600}.pi svg{width:18px;height:18px;color:#8a8a92}.pi .p-faire svg{color:#e0a800}.pi .p-faits svg{color:var(--ok)}
+.pi button[aria-pressed=true]{background:var(--ink);color:#fff}.pi button:disabled{opacity:.45;cursor:default}.pi:empty{display:none}
 .vide{text-align:center;color:var(--mut);padding:80px 0}footer{height:72px}
 
 dialog{border:0;padding:0;color:inherit;background:#fff}dialog::backdrop{background:#00000073;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -95,7 +101,7 @@ dialog{border:0;padding:0;color:inherit;background:#fff}dialog::backdrop{backgro
 <header class="w">
  <button class="back" id="retour" data-v="ecrans" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4L6.500 10l6 6"/></svg>Tous les écrans</button>
  <div class="t"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 3h24a9 9 0 0 1 9 9v17L29 45H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z" fill="#ffd84d"/><path d="M45 29H35a6 6 0 0 0-6 6v10z" fill="#e0a800"/><path d="M13.500 22.500l7 7L33 15.500" fill="none" stroke="#1d1d1f" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="titre">Suivi restauration V2</span></h1><div class="etat" id="etat" role="status"></div></div>
- <div class="jauge" id="jauge" aria-hidden="true"></div><p class="pc" id="pc">Chargement…</p>
+ <div class="jauge" id="jauge" aria-hidden="true"></div><p class="pc" id="pc">Chargement…</p><div class="pi" id="pi" role="group" aria-label="Voir les écrans qui ont des post-it"></div>
  <nav class="zones" id="zones" aria-label="Parties du logiciel"></nav>
 </header>
 <div class="bar"><div class="w"><input id="q" type="search" placeholder="Chercher un écran ou un post-it" aria-label="Chercher un écran ou un post-it"><div class="seg" id="seg"></div></div></div>
@@ -113,7 +119,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 // Icônes dessinées pour l'app : grille de 20, trait de 2, bouts ronds.
 const svg=(p,x='')=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/>${x}</svg>`;
 const P=svg('M10 4v12M4 10h12'),X=svg('M5 5l10 10M15 5L5 15'),V=svg('M4 10.500l4.200 4.500L16 5.500'),H=svg('M10 2.800a7.200 7.200 0 1 0 0 14.400a7.200 7.200 0 0 0 0-14.400M10 6v4.200l2.600 1.600'),G=svg('M12.500 4L6.500 10l6 6'),D=svg('M7.500 4l6 6-6 6');
-const CP=svg('M7.500 6.500h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2M3 12.500V5a2.500 2.500 0 0 1 2.500-2.500H12'),RD=svg('M10 3a7 7 0 1 0 0 14a7 7 0 0 0 0-14'),OKD='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M6.300 10.300l2.500 2.600 4.900-5.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NT='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.500 3h9A2.500 2.500 0 0 1 17 5.500v6L11.500 17h-6A2.500 2.500 0 0 1 3 14.500v-9A2.500 2.500 0 0 1 5.500 3z" fill="currentColor"/><path d="M17 11.500h-3a2.500 2.500 0 0 0-2.500 2.500v3z" fill="#fff" opacity=".75"/></svg>',CP=svg('M7.500 6.500h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2M3 12.500V5a2.500 2.500 0 0 1 2.500-2.500H12'),RD=svg('M10 3a7 7 0 1 0 0 14a7 7 0 0 0 0-14'),OKD='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M6.300 10.300l2.500 2.600 4.900-5.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CAD=svg('M5.500 9h9a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 4 15.500v-5A1.500 1.500 0 0 1 5.500 9','<path class="anse" d="M6.500 9V6.500a3.500 3.500 0 0 1 7 0V9"/>'),CORB=svg('M3.500 5.500h13M8 5.500V3.500h4v2M5.500 5.500l.8 11h7.400l.8-11');
 const ST={ok:['Validé','Validés',V],cours:['En cours','En cours',H],non:['Pas validé','Pas validés',X]},SK=['ok','cours','non'];
 const SEC=[['accueil','Accueil',e=>e.groupe==='accueil'],['modules','Modules',e=>e.groupe==='modules'&&!e.module],...[['salle','Salle & encaissement','caisse'],['cuisine','Cuisine & hygiène','cuisine'],['menu','Menu & commandes','carte'],['achats','Achats & stocks','achats'],['equipe','Équipe & accès','equipe'],['clients','Clients & fidélité','fidelite'],['finance','Finance','finance']].map(([k,t,m])=>[k,t,e=>e.module===m]),['base','Base',e=>e.groupe==='base'],['compte','Compte',e=>e.groupe==='compte'],['postes','Postes du personnel',e=>e.groupe==='postes']];
@@ -129,25 +135,29 @@ const ver=n=>n.m||n.c||0,fait=n=>{const x=T.get('fait|'+n.id)?.v;return x&&x.pou
 const nom=e=>e.chemin.at(-1),par=e=>e.chemin.slice(0,-1).join(' › '),bdd=()=>vue==='bdd',tete=()=>bdd()?GENB:GEN;
 const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mots=()=>norm($('#q').value.trim()).split(/\s+/).filter(Boolean);
-const voit=(e,m)=>(f==='tout'||(f==='faire'?reste(e)>0:stat(e)===f))&&m.every(x=>norm(e.chemin.join(' ')+' '+notes(e).map(n=>n.t).join(' ')).includes(x));
+const voit=(e,m)=>(f==='tout'||(f==='faire'?reste(e)>0:f==='faits'?notes(e).length>reste(e):f==='notes'?notes(e).length>0:stat(e)===f))&&m.every(x=>norm(e.chemin.join(' ')+' '+notes(e).map(n=>n.t).join(' ')).includes(x));
 const quand=t=>{if(!t)return'';const d=new Date(t),a=new Date(),h=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===a.toDateString()?'aujourd’hui à '+h:d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+h};
 const teinte=a=>'n'+[...String(a||'')].reduce((s,c)=>(s*31+c.charCodeAt(0))%5,0);
 
 function etat(){const n=file.size;const [t,c]=essai?['Mode essai : enregistré sur cet appareil seulement','']:panne?['Pas de connexion. Tout sera envoyé au retour.','err']:n||occupe==='envoi'?['Enregistrement…','']:lu?['Tout est enregistré','']:['Connexion…',''];
  document.querySelectorAll('.etat').forEach(x=>{const h=esc(t)+(x.id==='etat'&&moi&&!essai?` <button data-moi>${esc(moi.nom)}</button>`:'');if(x.innerHTML!==h)x.innerHTML=h;x.classList.toggle('err',c==='err')})}
-const pied=e=>{const n=notes(e).length,k=reste(e),s=stat(e);return`<span class="pd"><span class="pill ${s}">${ST[s][2]}${ST[s][0]}</span>${n?`<span class="nn"><i></i>${k?`<b>${k} à faire</b>${n>k?' sur '+n:''}`:n>1?'Tous faits':'Fait'}</span>`:''}</span>`};
+// Les marques de post-it : jaune, il reste du travail ; blanc avec coche, c'est fait. Rien : aucun post-it.
+const marques=(w,k,court)=>w||k?`<span class="mq">${w?`<span class="mj" title="${w} post-it à faire">${NT}${w}${court?'':' à faire'}</span>`:''}${k?`<span class="mf" title="${k} post-it fait${k>1?'s':''}">${OKD}${k}${court?'':k>1?' faits':' fait'}</span>`:''}</span>`:'';
+const cpt=l=>l.reduce((a,e)=>{const w=reste(e);return[a[0]+w,a[1]+notes(e).length-w]},[0,0]);
+const pied=(e,m=true)=>{const s=stat(e);return`<span class="pd"><span class="pill ${s}">${ST[s][2]}${ST[s][0]}</span>${m?marques(...cpt([e])):''}</span>`};
 // Deux vues, mêmes gestes : les écrans du logiciel, et le tableau de travail sur la base de données.
 function voir(v){if(v===vue)return;vue=v;E=bdd()?CARTES:ECRANS;f='tout';$('#q').value='';$('#titre').textContent=bdd()?BDD:'Suivi restauration V2';$('#retour').hidden=!bdd();$('#q').placeholder=bdd()?'Chercher une carte ou un post-it':'Chercher un écran ou un post-it';document.body.classList.toggle('bdd',bdd());draw();scrollTo({top:0,behavior:'instant'})}
 const apercu=e=>{const l=notes(e);return`<span class="vb${l.length?' plein':''}">${l.length?l.slice(0,3).map(n=>`<i class="${teinte(n.a)}${fait(n)?' fini':''}">${esc(String(n.t).slice(0,110))}</i>`).join(''):P}</span>`};
 function draw(){
  const n={tout:E.length,ok:0,cours:0,non:0};E.forEach(e=>n[stat(e)]++);const m=mots();
  $('#jauge').innerHTML=SK.map(k=>n[k]?`<i class="${k}" style="flex:${n[k]}"></i>`:'').join('');
- $('#pc').innerHTML=lu?`<b>${n.ok} ${bdd()?'carte':'écran'}${n.ok>1?'s':''} validé${bdd()?'e':''}${n.ok>1?'s':''}</b> sur ${n.tout}${(k=>k||f==='faire'?`<button data-f="${f==='faire'?'tout':'faire'}" aria-pressed="${f==='faire'}">${f==='faire'?'Tout afficher':k+' post-it à faire'}</button>`:'')([tete(),...E].reduce((a,e)=>a+reste(e),0))}`:'Connexion au suivi…';
- $('#zones').innerHTML=SEC.map(([k,t,q])=>{const l=E.filter(q);return`<button data-z="${k}"><b>${esc(t)}<span>${l.filter(e=>stat(e)==='ok').length}/${l.length}</span></b><span class="pts" aria-hidden="true">${l.map(e=>`<i class="${stat(e)}"></i>`).join('')}</span></button>`}).join('');
+ $('#pc').innerHTML=lu?`<b>${n.ok} ${bdd()?'carte':'écran'}${n.ok>1?'s':''} validé${bdd()?'e':''}${n.ok>1?'s':''}</b> sur ${n.tout}`:'Connexion au suivi…';
+ const [w,k]=cpt([tete(),...E]);$('#pi').innerHTML=lu&&w+k?[['notes',NT,w+k,'post-it en tout'],['faire',NT,w,'à faire'],['faits',OKD,k,k>1?'faits':'fait']].map(([x,i,c,t])=>`<button class="p-${x}" data-p="${x}" aria-pressed="${f===x}"${c?'':' disabled'}>${i}<b>${c}</b> ${t}</button>`).join(''):'';
+ $('#zones').innerHTML=SEC.map(([k,t,q])=>{const l=E.filter(q);return`<button data-z="${k}"><b>${esc(t)}<span>${l.filter(e=>stat(e)==='ok').length}/${l.length}</span></b><span class="pts" aria-hidden="true">${l.map(e=>`<i class="${stat(e)}"></i>`).join('')}</span>${marques(...cpt(l),true)}</button>`}).join('');
  $('#seg').innerHTML=['tout',...SK].map(k=>`<button data-f="${k}" aria-pressed="${f===k}">${k==='tout'?'Tous':ST[k][1]} <span>${n[k]}</span></button>`).join('');
  const G=tete();let h=voit(G,m)?`<button class="card gen" data-o="${G.id}"><span class="tx"><b>${bdd()?'Idées générales':'Toute l’application'}</b><small>${bdd()?'Pour ce qui concerne toute la base, pas une carte précise':'Pour les idées qui ne concernent pas un écran précis'}</small></span>${pied(G)}</button>`:'';
- if(!bdd()&&(f==='tout'&&!m.length)){const l=[GENB,...CARTES],k=l.reduce((a,e)=>a+notes(e).length,0),w=l.reduce((a,e)=>a+reste(e),0);h+=`<button class="card gen" data-v="bdd"><span class="tx"><b>${BDD}</b><small>Le tableau de travail : une carte vierge par écran</small></span><span class="pd">${k?`<span class="nn"><i></i>${w?`<b>${w} à faire</b>${k>w?' sur '+k:''}`:'Tout est fait'}</span>`:''}<span class="fl">${D}</span></span></button>`}
- for(const [k,t,q] of SEC){const l=E.filter(e=>q(e)&&voit(e,m));if(l.length)h+=`<section class="sec" id="${k}"><h2>${esc(t)}<span>${l.length} ${bdd()?'carte':'écran'}${l.length>1?'s':''}</span></h2><div class="g">${l.map(e=>`<button class="card" data-o="${esc(e.id)}">${bdd()?apercu(e):`<img loading="lazy" src="captures/mini/${esc(e.id)}.webp" alt="" width="560" height="350">`}<span class="tx"><small>${esc(bdd()?e.chemin.slice(1,-1).join(' › '):par(e))}</small><b>${esc(nom(e))}</b>${pied(e)}</span></button>`).join('')}</div></section>`}
+ if(!bdd()&&(f==='tout'&&!m.length)){h+=`<button class="card gen" data-v="bdd"><span class="tx"><b>${BDD}</b><small>Le tableau de travail : une carte vierge par écran</small></span><span class="pd">${marques(...cpt([GENB,...CARTES]))}<span class="fl">${D}</span></span></button>`}
+ for(const [k,t,q] of SEC){const l=E.filter(e=>q(e)&&voit(e,m));if(l.length)h+=`<section class="sec" id="${k}"><h2>${esc(t)}<span>${l.length} ${bdd()?'carte':'écran'}${l.length>1?'s':''}</span></h2><div class="g">${l.map(e=>`<button class="card" data-o="${esc(e.id)}">${bdd()?apercu(e):`<img loading="lazy" src="captures/mini/${esc(e.id)}.webp" alt="" width="560" height="350">${marques(...cpt([e]))}`}<span class="tx"><small>${esc(bdd()?e.chemin.slice(1,-1).join(' › '):par(e))}</small><b>${esc(nom(e))}</b>${pied(e,bdd())}</span></button>`).join('')}</div></section>`}
  $('#main').innerHTML=h||'<p class="vide">Rien ici pour l’instant.</p>';etat()}
 
 const haut=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
@@ -198,6 +208,7 @@ document.addEventListener('click',ev=>{if(ev.target===$('#dlg'))return $('#dlg')
  if(d.o)go(d.o);else if(d.v){voir(d.v);try{history.pushState(null,'',d.v==='bdd'?'#bdd':location.pathname+location.search)}catch(_){}}else if('x' in d)$('#dlg').close();else if(d.n)pas(+d.n);else if('moi' in d)connexion();
  else if(d.z){f='tout';$('#q').value='';draw();document.getElementById(d.z)?.scrollIntoView()}
  else if(d.f){f=d.f;draw()}
+ else if(d.p){f=f===d.p?'tout':d.p;draw();if(f!=='tout')$('#main').scrollIntoView()}
  else if(d.s){if(d.s!==stat(open))poser('statut|'+open.id,{e:open.id,v:{s:d.s,a:moi?.nom||'',m:Date.now()}},true);majStat()}
  else if('plus' in d){if(!neuf)neuf=nid();libre=neuf;majNotes();const t=document.getElementById(neuf);t.focus();t.scrollIntoView({block:'nearest'})}
  else if('cp' in d)copier(b);
