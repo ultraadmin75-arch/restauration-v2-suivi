@@ -1,24 +1,24 @@
 # Suivi restauration V2
 
-Une page avec tous les écrans du [logiciel restauration V2](https://github.com/ultraadmin75-arch/logiciel-restauration-v2), en format PC, pour travailler dans n'importe quel ordre sans perdre le fil.
+Tous les écrans du [logiciel restauration V2](https://github.com/ultraadmin75-arch/logiciel-restauration-v2) sur une page. On clique sur un écran, on choisit son statut (validé, en cours, pas validé) et on colle autant de post-it qu'on veut. Tout le monde écrit en même temps, tout s'enregistre tout seul.
 
-- **Croix rouge** : écran pas encore validé.
-- **Coche verte** : écran validé. On peut toujours y ajouter des demandes.
-- **En cours** : une demande est notée mais pas encore faite.
+## Où sont les données
 
-Un clic sur un écran l'ouvre en grand avec ses demandes et ses documents. La page se met à jour toute seule.
+Dans un Google Sheet, une ligne en JSON par post-it et par statut. Rien de ce qui est écrit n'est dans ce dépôt. Il faut le code d'équipe (onglet « Accès » du Sheet) pour lire ou écrire. Changer ce code coupe l'accès à tous ceux qui n'ont pas le nouveau.
 
-## Remplir le suivi
+## Brancher le Google Sheet
 
-On donne à l'IA les idées en vrac, elle les range au bon endroit. Les règles sont dans [CLAUDE.md](CLAUDE.md).
+1. Nouveau Google Sheet, Extensions, Apps Script : coller `google/Code.gs`.
+2. Exécuter `installer` une fois.
+3. Déployer, Nouveau déploiement, Application Web. Exécuter en tant que : moi. Accès : tout le monde.
+4. Mettre l'adresse en `/exec` dans `config.js`.
+
+Si `Code.gs` change : Gérer les déploiements, modifier, Nouvelle version. L'adresse reste la même.
 
 | Fichier | Contenu |
 |---|---|
 | `index.html` | la page |
-| `ecrans.json` | la liste des écrans |
-| `suivi.json` | les demandes et les validations |
-| `captures/` | les images des écrans |
-| `documents/` | les PDF et images joints |
-| `outils/` | les scripts pour remplir le suivi et refaire les captures |
-
-Les données visibles sur les captures sont les exemples du prototype.
+| `config.js` | l'adresse du script Google |
+| `ecrans.json`, `captures/` | la liste et les images des écrans |
+| `google/Code.gs` | le script du Google Sheet |
+| `outils/captures.py` | refait les captures |
