@@ -52,9 +52,9 @@ h1{font-size:clamp(30px,5vw,48px);display:flex;align-items:center;gap:.32em}.log
 .nn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut)}.tx .nn b,.nn b{color:var(--ink);font-weight:600;font-size:13.5px;display:inline}.nn i{width:13px;height:13px;border-radius:3px;background:#ffdf5d}
 .gen{flex-direction:row;align-items:center;margin-top:28px;width:100%}.gen .tx{padding:18px 20px}.gen .pd{margin:0;padding:0 20px 0 0}
 main>.gen+.gen{margin-top:12px}.fl{color:var(--mut)}.fl svg{width:18px;height:18px}
-.back{display:flex;align-items:center;gap:4px;color:var(--blue);min-height:44px;margin:-14px 0 6px -5px;font-size:17px}.back svg{width:20px;height:20px}
-.vb{display:flex;flex-direction:column;gap:6px;margin-top:8px}.vb i{font-style:normal;font-size:14px;line-height:1.35;border-radius:3px 9px 9px 9px;padding:7px 10px;background:#fff1a8;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;flex:none}
-.vb .n1{background:#d3e9ff}.vb .n2{background:#d6f3dc}.vb .n3{background:#ffdfe6}.vb .n4{background:#e9defd}.vb .fini{background:#eeeef1;color:#55555c}
+.sec>.gen{margin:0 0 18px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}.mg button{position:relative;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-bottom:12px;transition:transform .15s}.mg button:hover{transform:translateY(-2px)}.mg img{height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:0!important;box-shadow:none!important;margin-bottom:9px}.mg b,.mg small{display:block;padding:0 12px;line-height:1.3}.mg b{font-size:15px;font-weight:600}.mg small{font-size:13px;color:var(--mut)}.mg .mq{position:absolute;top:8px;right:8px}.mg .mf{background:#fff}
+@media(max-width:900px){.d.tg{display:flex;flex-direction:column}.d.tg .side{order:-1;flex:none;padding-top:24px}.d.tg .big{flex:none}.mg{grid-template-columns:1fr 1fr}}
 .mq{display:inline-flex;flex-wrap:wrap;gap:6px}.mq>span{display:inline-flex;align-items:center;gap:5px;border-radius:99px;font-size:13.5px;font-weight:600;line-height:1.3;padding:4px 11px 4px 7px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .mq svg{width:15px;height:15px;flex:none}.mj{background:#ffd84d}.mj svg{color:#8a6500}.mf{background:#eeeef1}.mf svg{color:var(--ok)}
 .card{position:relative}.card>.mq{position:absolute;top:10px;right:10px;left:10px;justify-content:flex-end}.card>.mq>span{box-shadow:0 2px 8px #00000038}.card>.mq .mf{background:#fff}
@@ -97,8 +97,7 @@ dialog{border:0;padding:0;color:inherit;background:#fff}dialog::backdrop{backgro
 @media(max-width:560px){.bar{position:static}.bar .seg{display:grid;grid-template-columns:1fr 1fr}.zones .pts{display:none}.gen{flex-wrap:wrap}.gen .pd{padding:0 20px 18px}}
 </style></head><body>
 <header class="w">
- <button class="back" id="retour" data-v="ecrans" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4L6.500 10l6 6"/></svg>Tous les écrans</button>
- <div class="t"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 3h24a9 9 0 0 1 9 9v17L29 45H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z" fill="#ffd84d"/><path d="M45 29H35a6 6 0 0 0-6 6v10z" fill="#e0a800"/><path d="M13.500 22.500l7 7L33 15.500" fill="none" stroke="#1d1d1f" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="titre">Suivi restauration V2</span></h1><div class="etat" id="etat" role="status"></div></div>
+ <div class="t"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 3h24a9 9 0 0 1 9 9v17L29 45H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z" fill="#ffd84d"/><path d="M45 29H35a6 6 0 0 0-6 6v10z" fill="#e0a800"/><path d="M13.500 22.500l7 7L33 15.500" fill="none" stroke="#1d1d1f" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Suivi restauration V2</h1><div class="etat" id="etat" role="status"></div></div>
  <div class="jauge" id="jauge" aria-hidden="true"></div><p class="pc" id="pc">Chargement…</p><div class="pi" id="pi" role="group" aria-label="Voir les écrans qui ont des post-it"></div>
  <nav class="zones" id="zones" aria-label="Parties du logiciel"></nav>
 </header>
@@ -121,16 +120,19 @@ const NT='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.500 3h9A2.500 
 const CAD=svg('M5.500 9h9a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 4 15.500v-5A1.500 1.500 0 0 1 5.500 9','<path class="anse" d="M6.500 9V6.500a3.500 3.500 0 0 1 7 0V9"/>'),CORB=svg('M3.500 5.500h13M8 5.500V3.500h4v2M5.500 5.500l.8 11h7.400l.8-11');
 const ST={ok:['Validé','Validés',V],cours:['En cours','En cours',H],non:['Pas validé','Pas validés',X]},SK=['ok','cours','non'];
 const SEC=[['accueil','Accueil',e=>e.groupe==='accueil'],['modules','Modules',e=>e.groupe==='modules'&&!e.module],...[['salle','Salle & encaissement','caisse'],['cuisine','Cuisine & hygiène','cuisine'],['menu','Menu & commandes','carte'],['achats','Achats & stocks','achats'],['equipe','Équipe & accès','equipe'],['clients','Clients & fidélité','fidelite'],['finance','Finance','finance']].map(([k,t,m])=>[k,t,e=>e.module===m]),['base','Base',e=>e.groupe==='base'],['compte','Compte',e=>e.groupe==='compte'],['postes','Postes du personnel',e=>e.groupe==='postes']];
-const GEN={id:'general',chemin:['Toute l’application'],gen:'Notez ici tout ce qui concerne l’ensemble du logiciel.'},BDD='Toute la base de données',GENB={id:'bdd-general',chemin:[BDD],gen:'Notez ici tout ce qui concerne l’ensemble de la base de données.'},MAX=20000,URLS=window.SUIVI_URL||'',essai=!URLS;
+const GEN={id:'general',chemin:['Toute l’application'],gen:1,txt:'Pour les idées qui ne concernent pas un écran précis'},MAX=20000,URLS=window.SUIVI_URL||'',essai=!URLS;
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('suivi.'+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem('suivi.'+k,JSON.stringify(v))}catch(_){}}};
-let E=[],ECRANS=[],CARTES=[],vue='ecrans',base=new Map(essai?mem.get('essai',[]):[]),file=new Map(mem.get('file',[])),rev='',moi=mem.get('moi',null),f='tout',open=null,neuf=null,occupe=false,lu=essai,panne=false,tm,libre=null;
+let E=[],TOUT=[],base=new Map(essai?mem.get('essai',[]):[]),file=new Map(mem.get('file',[])),rev='',moi=mem.get('moi',null),f='tout',open=null,neuf=null,occupe=false,lu=essai,panne=false,tm,libre=null;
 // Ce qu'on voit : les données communes, plus ce que cet appareil n'a pas encore envoyé.
 const tout=()=>{const m=new Map(base);for(const [k,x] of file)x.sup?m.delete(k):m.set(k,x);return m};
 let T=tout();
 const stat=e=>{const s=T.get('statut|'+e.id)?.v?.s;return ST[s]?s:'non'};
-const notes=e=>[...T].filter(([k,x])=>x.e===e.id&&k.startsWith('p-')).map(([id,x])=>({id,...x.v})).sort((a,b)=>(b.c||0)-(a.c||0));
+const notes=e=>[...T].filter(([k,x])=>(x.e===e.id||x.e==='bdd-'+e.id)&&k.startsWith('p-')).map(([id,x])=>({id,...x.v})).sort((a,b)=>(b.c||0)-(a.c||0));
 const ver=n=>n.m||n.c||0,fait=n=>{const x=T.get('fait|'+n.id)?.v;return x&&x.pour===ver(n)?x:null},reste=e=>notes(e).filter(n=>!fait(n)).length;
-const nom=e=>e.chemin.at(-1),par=e=>e.chemin.slice(0,-1).join(' › '),bdd=()=>vue==='bdd',tete=()=>bdd()?GENB:GEN;
+const nom=e=>e.chemin.at(-1),par=e=>e.chemin.slice(0,-1).join(' › ');
+// Une ligne « toute la rubrique » par rubrique. Celle de Base garde l'identifiant de la première version.
+const generaux=()=>[GEN,...SEC.map(([k,t,q])=>{const l=E.filter(q),e=l.find(x=>x.module),n=e?e.chemin[1]:t,b=k==='base';return{id:b?'bdd-general':'tout-'+k,k,gen:1,liste:l,nom:b?'Toute la base de données':'Toute la rubrique '+n,txt:b?'Pour ce qui concerne toute la rubrique Base':'Pour ce qui concerne tous ses écrans',chemin:[...(e?['Modules',n]:[t]),b?'Toute la base de données':'Toute la rubrique']}})];
+const deK=k=>TOUT.find(e=>e.k===k),suite=()=>[GEN,...SEC.flatMap(([k,,q])=>[deK(k),...E.filter(q)])];
 const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mots=()=>norm($('#q').value.trim()).split(/\s+/).filter(Boolean);
 const voit=(e,m)=>(f==='tout'||(f==='faire'?reste(e)>0:f==='faits'?notes(e).length>reste(e):f==='notes'?notes(e).length>0:stat(e)===f))&&m.every(x=>norm(e.chemin.join(' ')+' '+notes(e).map(n=>n.t).join(' ')).includes(x));
@@ -143,19 +145,15 @@ function etat(){const n=file.size;const [t,c]=essai?['Mode essai : enregistré s
 const marques=(w,k,court)=>w||k?`<span class="mq">${w?`<span class="mj" title="${w} post-it à faire">${NT}${w}${court?'':' à faire'}</span>`:''}${k?`<span class="mf" title="${k} post-it fait${k>1?'s':''}">${OKD}${k}${court?'':k>1?' faits':' fait'}</span>`:''}</span>`:'';
 const cpt=l=>l.reduce((a,e)=>{const w=reste(e);return[a[0]+w,a[1]+notes(e).length-w]},[0,0]);
 const pied=(e,m=true)=>{const s=stat(e);return`<span class="pd"><span class="pill ${s}">${ST[s][2]}${ST[s][0]}</span>${m?marques(...cpt([e])):''}</span>`};
-// Deux vues, mêmes gestes : les écrans du logiciel, et le tableau de travail sur la base de données.
-function voir(v){if(v===vue)return;vue=v;E=bdd()?CARTES:ECRANS;f='tout';$('#q').value='';$('#titre').textContent=bdd()?BDD:'Suivi restauration V2';$('#retour').hidden=!bdd();$('#q').placeholder=bdd()?'Chercher une carte ou un post-it':'Chercher un écran ou un post-it';document.body.classList.toggle('bdd',bdd());draw();scrollTo({top:0,behavior:'instant'})}
-const apercu=e=>{const l=notes(e);return l.length?`<span class="vb">${l.slice(0,2).map(n=>`<i class="${teinte(n.a)}${fait(n)?' fini':''}">${esc(String(n.t).slice(0,110))}</i>`).join('')}</span>`:''};
 function draw(){
  const n={tout:E.length,ok:0,cours:0,non:0};E.forEach(e=>n[stat(e)]++);const m=mots();
  $('#jauge').innerHTML=SK.map(k=>n[k]?`<i class="${k}" style="flex:${n[k]}"></i>`:'').join('');
- $('#pc').innerHTML=lu?`<b>${n.ok} ${bdd()?'carte':'écran'}${n.ok>1?'s':''} validé${bdd()?'e':''}${n.ok>1?'s':''}</b> sur ${n.tout}`:'Connexion au suivi…';
- const [w,k]=cpt([tete(),...E]);$('#pi').innerHTML=lu&&w+k?[['notes',NT,w+k,'post-it en tout'],['faire',NT,w,'à faire'],['faits',OKD,k,k>1?'faits':'fait']].map(([x,i,c,t])=>`<button class="p-${x}" data-p="${x}" aria-pressed="${f===x}"${c?'':' disabled'}>${i}<b>${c}</b> ${t}</button>`).join(''):'';
- $('#zones').innerHTML=SEC.map(([k,t,q])=>{const l=E.filter(q);return`<button data-z="${k}"><b>${esc(t)}<span>${l.filter(e=>stat(e)==='ok').length}/${l.length}</span></b><span class="pts" aria-hidden="true">${l.map(e=>`<i class="${stat(e)}"></i>`).join('')}</span>${marques(...cpt(l),true)}</button>`}).join('');
+ $('#pc').innerHTML=lu?`<b>${n.ok} écran${n.ok>1?'s':''} validé${n.ok>1?'s':''}</b> sur ${n.tout}`:'Connexion au suivi…';
+ const [w,k]=cpt([...TOUT,...E]);$('#pi').innerHTML=lu&&w+k?[['notes',NT,w+k,'post-it en tout'],['faire',NT,w,'à faire'],['faits',OKD,k,k>1?'faits':'fait']].map(([x,i,c,t])=>`<button class="p-${x}" data-p="${x}" aria-pressed="${f===x}"${c?'':' disabled'}>${i}<b>${c}</b> ${t}</button>`).join(''):'';
+ $('#zones').innerHTML=SEC.map(([k,t,q])=>{const l=E.filter(q);return`<button data-z="${k}"><b>${esc(t)}<span>${l.filter(e=>stat(e)==='ok').length}/${l.length}</span></b><span class="pts" aria-hidden="true">${l.map(e=>`<i class="${stat(e)}"></i>`).join('')}</span>${marques(...cpt([deK(k),...l]),true)}</button>`}).join('');
  $('#seg').innerHTML=['tout',...SK].map(k=>`<button data-f="${k}" aria-pressed="${f===k}">${k==='tout'?'Tous':ST[k][1]} <span>${n[k]}</span></button>`).join('');
- const G=tete();let h=voit(G,m)?`<button class="card gen" data-o="${G.id}"><span class="tx"><b>${bdd()?'Idées générales':'Toute l’application'}</b><small>${bdd()?'Pour ce qui concerne toute la base, pas une carte précise':'Pour les idées qui ne concernent pas un écran précis'}</small></span>${pied(G)}</button>`:'';
- if(!bdd()&&(f==='tout'&&!m.length)){h+=`<button class="card gen" data-v="bdd"><span class="tx"><b>${BDD}</b><small>Le tableau de travail : une carte par écran</small></span><span class="pd">${marques(...cpt([GENB,...CARTES]))}<span class="fl">${D}</span></span></button>`}
- for(const [k,t,q] of SEC){const l=E.filter(e=>q(e)&&voit(e,m));if(l.length)h+=`<section class="sec" id="${k}"><h2>${esc(t)}<span>${l.length} ${bdd()?'carte':'écran'}${l.length>1?'s':''}</span></h2><div class="g">${l.map(e=>`<button class="card" data-o="${esc(e.id)}"><img loading="lazy" src="captures/mini/${esc(e.src||e.id)}.webp" alt="" width="560" height="350">${marques(...cpt([e]))}<span class="tx"><small>${esc(bdd()?e.chemin.slice(1,-1).join(' › '):par(e))}</small><b>${esc(nom(e))}</b>${bdd()?apercu(e):''}${pied(e,false)}</span></button>`).join('')}</div></section>`}
+ const ligne=e=>voit(e,m)?`<button class="card gen" data-o="${e.id}"><span class="tx"><b>${esc(e.nom||nom(e))}</b><small>${esc(e.txt)}</small></span>${pied(e)}</button>`:'';let h=ligne(GEN)+(f==='tout'&&!m.length?ligne(deK('base')):'');
+ for(const [k,t,q] of SEC){const l=E.filter(e=>q(e)&&voit(e,m)),g=ligne(deK(k));if(l.length||g)h+=`<section class="sec" id="${k}"><h2>${esc(t)}<span>${l.length} écran${l.length>1?'s':''}</span></h2>${g}<div class="g">${l.map(e=>`<button class="card" data-o="${esc(e.id)}"><img loading="lazy" src="captures/mini/${esc(e.id)}.webp" alt="" width="560" height="350">${marques(...cpt([e]))}<span class="tx"><small>${esc(par(e))}</small><b>${esc(nom(e))}</b>${pied(e,false)}</span></button>`).join('')}</div></section>`}
  $('#main').innerHTML=h||'<p class="vide">Rien ici pour l’instant.</p>';etat()}
 
 const haut=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
@@ -175,13 +173,13 @@ async function copier(b){const id=b.closest('.note').dataset.id,v=T.get(id)?.v;i
  try{await navigator.clipboard.writeText(t)}catch(_){const z=document.createElement('textarea');z.value=t;z.style.cssText='position:fixed;opacity:0';$('#dlg').append(z);z.select();ok=document.execCommand('copy');z.remove()}
  if(!ok)return dire('La copie n’a pas marché. Sélectionnez le texte à la main.');const w=b.querySelector('span');w.textContent='Copié';b.firstChild.outerHTML=V;clearTimeout(b.t);b.t=setTimeout(()=>{w.textContent='Copier';b.firstChild.outerHTML=CP},1800)}
 function majStat(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===stat(open)))}
-function fiche(){const e=open;neuf=libre=null;$('#dlg').innerHTML=`<div class="d"><div class="big">${e.gen?`<p style="color:var(--mut)">${e.gen}</p>`:`<img src="captures/${esc(e.src||e.id)}.jpg" alt="Capture de l’écran ${esc(e.chemin.join(', '))}">`}</div><div class="side">
+function fiche(){const e=open;neuf=libre=null;$('#dlg').innerHTML=`<div class="d${e.gen?' tg':''}"><div class="big">${e.liste?`<div class="mg">${e.liste.map(x=>`<button data-o="${esc(x.id)}"><img loading="lazy" src="captures/mini/${esc(x.id)}.webp" alt="" width="560" height="350">${marques(...cpt([x]),true)}<b>${esc(nom(x))}</b><small>${esc(x.chemin.slice(x.module?2:1,-1).join(' › '))}</small></button>`).join('')}</div>`:e.gen?'<p style="color:var(--mut)">Notez ici tout ce qui concerne l’ensemble du logiciel.</p>':`<img src="captures/${esc(e.id)}.jpg" alt="Capture de l’écran ${esc(e.chemin.join(', '))}">`}</div><div class="side">
  <div class="outils"><button class="ic" data-n="-1" aria-label="Écran précédent">${G}</button><button class="ic" data-n="1" aria-label="Écran suivant">${D}</button><div class="etat"></div><button class="ic" data-x aria-label="Fermer">${X}</button></div>
  <small>${esc(par(e))||'Idées générales'}</small><h2 id="dt">${esc(nom(e))}</h2>
  <div class="seg st" role="group" aria-label="Statut">${SK.map(k=>`<button class="${k}" data-s="${k}">${ST[k][2]}${ST[k][0]}</button>`).join('')}</div><button class="plus" data-plus>${P} Nouveau post-it</button><div class="notes" id="notes"></div></div></div>`;
  if(!$('#dlg').open)$('#dlg').showModal();majStat();majNotes();etat()}
-const go=id=>{if(id==='bdd')return voir('bdd');voir(id.startsWith('bdd-')?'bdd':'ecrans');const e=[tete(),...E].find(x=>x.id===id);if(e){open=e;try{history.replaceState(null,'','#'+id)}catch(_){}fiche()}};
-const pas=n=>{const m=mots(),l=[tete(),...SEC.flatMap(x=>E.filter(x[2]))].filter(e=>e===open||voit(e,m)),i=l.indexOf(open);go(l[(i+n+l.length)%l.length].id)};
+const go=id=>{if(id==='bdd')id='bdd-general';const e=[...TOUT,...E].find(x=>x.id===id)||E.find(x=>'bdd-'+x.id===id);if(e){open=e;try{history.replaceState(null,'','#'+id)}catch(_){}fiche()}};
+const pas=n=>{const m=mots(),l=suite().filter(e=>e===open||voit(e,m)),i=l.indexOf(open);go(l[(i+n+l.length)%l.length].id)};
 
 function poser(id,x,vite){file.set(id,x);if(essai){T=tout();base=T;file=new Map();mem.set('essai',[...base])}else{T=tout();mem.set('file',[...file])}
  etat();clearTimeout(tm);if(!essai)tm=setTimeout(sync,vite?0:700)}
@@ -203,7 +201,7 @@ $('#co form').addEventListener('submit',e=>{e.preventDefault();const n=$('#preno
 $('#co').addEventListener('cancel',e=>{if(!lu)e.preventDefault()});
 
 document.addEventListener('click',ev=>{if(ev.target===$('#dlg'))return $('#dlg').close();const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.o)go(d.o);else if(d.v){voir(d.v);try{history.pushState(null,'',d.v==='bdd'?'#bdd':location.pathname+location.search)}catch(_){}}else if('x' in d)$('#dlg').close();else if(d.n)pas(+d.n);else if('moi' in d)connexion();
+ if(d.o)go(d.o);else if('x' in d)$('#dlg').close();else if(d.n)pas(+d.n);else if('moi' in d)connexion();
  else if(d.z){f='tout';$('#q').value='';draw();document.getElementById(d.z)?.scrollIntoView()}
  else if(d.f){f=d.f;draw()}
  else if(d.p){f=f===d.p?'tout':d.p;draw();if(f!=='tout')$('#main').scrollIntoView()}
@@ -221,12 +219,11 @@ document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='q')return dr
  if(t.value.length>=MAX)dire('Ce post-it est plein. Continuez dans un nouveau.');
  poser(id,{e:open.id,v:v?{...v,t:t.value,m:Date.now()}:{t:t.value,a:moi?.nom||'',c:Date.now()}});if(!v)majNotes()});
 document.addEventListener('focusout',ev=>{const n=ev.target.closest?.('.note');if(n&&open)setTimeout(()=>{if(!open)return;const id=n.dataset.id,x=T.get(id);if(!n.contains(document.activeElement)){if(id===neuf&&!x)neuf=null;if(x&&!String(x.v.t).trim())poser(id,{sup:1},true)}majNotes()},0);if(n&&file.size&&!essai){clearTimeout(tm);tm=setTimeout(sync,50)}});
-$('#dlg').addEventListener('close',()=>{open=libre=null;try{history.replaceState(null,'',bdd()?'#bdd':location.pathname+location.search)}catch(_){}draw()});
-addEventListener('popstate',()=>{const h=location.hash.slice(1);if($('#dlg').open)$('#dlg').close();if(h)go(h);else voir('ecrans')});
+$('#dlg').addEventListener('close',()=>{open=libre=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}draw()});
 $('#dlg').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
 addEventListener('beforeunload',e=>{if(file.size&&!essai)e.preventDefault()});
 const charger=()=>fetch('ecrans.json').then(r=>{if(!r.ok)throw 0;return r.json()});
-charger().then(d=>{E=ECRANS=d;CARTES=d.map(e=>({...e,id:'bdd-'+e.id,src:e.id,chemin:[BDD,...e.chemin]}));draw();if(location.hash)go(location.hash.slice(1));if(!essai)moi?.code?sync():connexion()}).catch(()=>{$('#pc').textContent='Les écrans n’ont pas pu être chargés. Rechargez la page.'});
+charger().then(d=>{E=d;TOUT=generaux();draw();if(location.hash)go(location.hash.slice(1));if(!essai)moi?.code?sync():connexion()}).catch(()=>{$('#pc').textContent='Les écrans n’ont pas pu être chargés. Rechargez la page.'});
 setInterval(()=>{if(!document.hidden)sync()},8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
 }
 </script></body></html>
