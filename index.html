@@ -73,7 +73,7 @@ h1 .ico{width:1.250em;height:1.250em;border-radius:.300em}h1 .ico svg{width:.780
 .card{position:relative}.card>.mq{position:absolute;top:10px;right:10px;left:10px;justify-content:flex-end}.card>.mq>span{box-shadow:0 2px 8px #00000038}.card>.mq .mf{background:#fff}
 .zones .mq>span{font-size:13px;padding:2px 9px 2px 5px}
 .pi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pi button{min-height:44px;border-radius:99px;background:#fff;padding:0 16px 0 11px;display:inline-flex;align-items:center;gap:7px;font-size:15px;transition:background .15s}.pi b{font-weight:600}.pi svg{width:18px;height:18px;color:#8a8a92}.pi .p-faire svg{color:#e0a800}.pi .p-faits svg{color:var(--ok)}
-.pi button[aria-pressed=true]{background:var(--ink);color:#fff}.pi button:disabled{opacity:.45;cursor:default}.pi:empty{display:none}
+.pi button[aria-pressed=true]{background:var(--ink);color:#fff}.pi button:disabled{opacity:.45;cursor:default}.pi:empty{display:none}.pi .tc{margin-left:auto;background:var(--ink);color:#fff;font-weight:600;padding:0 18px 0 14px}.pi .tc svg{color:#ffd84d}.pi .tc:hover{background:#000}.pi .tc:active{transform:scale(.97)}
 .vide{text-align:center;color:var(--mut);padding:80px 0}footer{height:72px}
 
 dialog{border:0;padding:0;color:inherit;background:#fff}dialog::backdrop{background:#00000073;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -107,7 +107,7 @@ dialog{border:0;padding:0;color:inherit;background:#fff}dialog::backdrop{backgro
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d1f;color:#fff;border-radius:99px;padding:4px 8px 4px 20px;display:flex;gap:6px;align-items:center;min-height:52px;border:0;margin:0;inset-block-start:auto;inset-inline-end:auto;white-space:nowrap}
 #toast:not(:popover-open){display:none}#toast button{color:#7cc0ff;font-weight:600;min-height:44px;padding:0 12px}
 @media(max-width:900px){#dlg{width:100vw;height:100dvh;border-radius:0}.d{display:block;overflow:auto}.big,.side{overflow:visible}.big{padding:12px}.outils{position:sticky;top:0;background:#fff;z-index:2;padding-block:8px;margin-top:-12px}.bar .seg{width:100%}.zones{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.bar{position:static}.bar .seg{display:grid;grid-template-columns:1fr 1fr}.zones button{padding:13px}.zones b{font-size:16px}.nav .etat{font-size:13px}#home{font-size:16px}.glob .plus{width:100%;justify-content:center}.tr{margin-left:0}}
+@media(max-width:560px){.bar{position:static}.bar .seg{display:grid;grid-template-columns:1fr 1fr}.zones button{padding:13px}.zones b{font-size:16px}.nav .etat{font-size:13px}#home{font-size:16px}.pi .tc{margin-left:0;width:100%;justify-content:center}.glob .plus{width:100%;justify-content:center}.tr{margin-left:0}}
 </style></head><body>
 <div class="nav"><div class="w"><button id="home" data-home aria-label="Suivi restauration V2, revenir à l’accueil"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 3h24a9 9 0 0 1 9 9v17L29 45H12a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9z" fill="#ffd84d"/><path d="M45 29H35a6 6 0 0 0-6 6v10z" fill="#e0a800"/><path d="M13.500 22.500l7 7L33 15.500" fill="none" stroke="#1d1d1f" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suivi restauration V2</span></button><div class="etat" id="etat" role="status"></div></div></div>
 <header class="w">
@@ -187,7 +187,7 @@ function draw(){const L=ici(),R=rub&&sec(rub),n={tout:L.length,ok:0,cours:0,non:
  $('#titre').innerHTML=rub?ico(rub)+`<span>${esc(R[1])}</span>`:lu?`${pl(n.ok,'écran')} validé${n.ok>1?'s':''} sur ${n.tout}`:'Connexion au suivi…';
  $('#pc').innerHTML=rub&&lu?`<b>${n.ok} validé${n.ok>1?'s':''}</b> sur ${pl(n.tout,'écran')}`:'';
  $('#jauge').innerHTML=SK.map(k=>n[k]?`<i class="${k}" style="flex:${n[k]}"></i>`:'').join('');
- const [w,k]=cpt(rub?[deK(rub),...L]:[...TOUT,...E]);$('#pi').innerHTML=lu&&w+k?[['notes',NT,w+k,'post-it'],['faire',NT,w,'à faire'],['faits',OKD,k,k>1?'faits':'fait']].map(([x,i,c,t])=>`<button class="p-${x}" data-p="${x}" aria-pressed="${f===x}"${c?'':' disabled'}>${i}<b>${c}</b> ${t}</button>`).join(''):'';
+ const [w,k]=cpt(rub?[deK(rub),...L]:[...TOUT,...E]);$('#pi').innerHTML=lu&&w+k?[['notes',NT,w+k,'post-it'],['faire',NT,w,'à faire'],['faits',OKD,k,k>1?'faits':'fait']].map(([x,i,c,t])=>`<button class="p-${x}" data-p="${x}" aria-pressed="${f===x}"${c?'':' disabled'}>${i}<b>${c}</b> ${t}</button>`).join('')+((q=>q?`<button class="tc" data-tc title="Copie chaque post-it à faire avec sa rubrique, puis les marque tous faits">${CP}${q>1?`Copier les ${q} à faire`:'Copier le post-it à faire'} et marquer fait${q>1?'s':''}</button>`:'')(aFaire().length)):'';
  $('#global').innerHTML=rub?global(deK(rub),rub):`<div class="duo">${global(GEN,'app')}${global(deK('base'),'base')}</div>`;
  const z=$('#zones'),x0=z.firstElementChild?.scrollLeft||0;z.innerHTML=rub?`<div class="onglets">${SEC.map(([k,t])=>`<button data-z="${k}"${k===rub?' aria-current="page"':''}>${ico(k)}${esc(t)}</button>`).join('')}</div>`:`<h2>Rubriques</h2><div class="zones">${SEC.map(([k,t,q])=>{const l=E.filter(q);return`<button data-z="${k}"><span class="zh">${ico(k)}${marques(...cpt([deK(k),...l]),true)}</span><b>${esc(t)}</b><small>${l.filter(e=>stat(e)==='ok').length} sur ${l.length} validé${l.length>1?'s':''}</small>${barre(l)}</button>`}).join('')}</div>`;
  if(rub)z.firstElementChild.scrollLeft=x0;
@@ -213,9 +213,17 @@ function majNotes(){const z=$('#notes');if(!z)return;const l=notes(open);if(T.ha
   const c=d.querySelector('.cad');c.title=L?'Verrouiller':'Modifier ou supprimer';c.setAttribute('aria-label',L?'Verrouiller ce post-it':'Déverrouiller pour modifier ou supprimer');
   if(x){if(t!==act&&t.value!==x.t)t.value=x.t;d.querySelector('small').textContent=[x.a,quand(x.c)+(x.m-x.c>12e4?', modifié':'')].filter(Boolean).join(' · ')+(F?` · Fait${F.a?' par '+F.a:''} ${quand(F.c)}`:'');const h=F?OKD+'Fait':RD+'À faire',z=d.querySelector('.ft');if(z.dataset.h!==(F?'1':'0')){z.dataset.h=F?'1':'0';z.innerHTML=h;z.setAttribute('aria-pressed',!!F);z.title=F?'Remettre à faire':'Marquer comme fait'}}haut(t)})}
 // Le texte copié dit toujours de quel écran il vient.
-async function copier(b){const id=b.closest('.note').dataset.id,v=T.get(id)?.v;if(!v)return;const t=`Nouvelle modification et remarque pour : ${open.chemin.join(' › ')}\n\n${v.t}`;let ok=true;
- try{await navigator.clipboard.writeText(t)}catch(_){const z=document.createElement('textarea');z.value=t;z.style.cssText='position:fixed;opacity:0';$('#dlg').append(z);z.select();ok=document.execCommand('copy');z.remove()}
- if(!ok)return dire('La copie n’a pas marché. Sélectionnez le texte à la main.');const w=b.querySelector('span');w.textContent='Copié';b.firstChild.outerHTML=V;clearTimeout(b.t);b.t=setTimeout(()=>{w.textContent='Copier';b.firstChild.outerHTML=CP},1800)}
+const enTete=e=>`Nouvelle modification et remarque pour : ${e.chemin.join(' › ')}`;
+async function presse(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const z=document.createElement('textarea');z.value=t;z.style.cssText='position:fixed;opacity:0';(open?$('#dlg'):document.body).append(z);z.select();const ok=document.execCommand('copy');z.remove();return ok}}
+async function copier(b){const id=b.closest('.note').dataset.id,v=T.get(id)?.v;if(!v)return;
+ if(!await presse(enTete(open)+'\n\n'+v.t))return dire('La copie n’a pas marché. Sélectionnez le texte à la main.');const w=b.querySelector('span');w.textContent='Copié';b.firstChild.outerHTML=V;clearTimeout(b.t);b.t=setTimeout(()=>{w.textContent='Copier';b.firstChild.outerHTML=CP},1800)}
+// Tout ce qui reste à faire, dans l'ordre de la page. Rien n'est marqué fait tant que la copie n'a pas réussi.
+const aFaire=()=>suite().flatMap(e=>notes(e).filter(n=>!fait(n)&&String(n.t).trim()).reverse().map(n=>({e,n})));
+async function toutCopier(){const l=aFaire();if(!l.length)return;const s=l.length>1?'s':'',ou=rub?sec(rub)[1]:'Restauration V2';
+ const t=`${l.length} modification${s} à faire : ${ou}\n\n`+l.map(({e,n},i)=>`${i+1}. ${enTete(e)}\n\n${String(n.t).trim()}`).join('\n\n----------\n\n');
+ if(!await presse(t))return dire('La copie n’a pas marché. Rien n’a été marqué fait.');
+ const c=Date.now(),avant=l.map(({n})=>[n.id,T.get('fait|'+n.id)]);l.forEach(({e,n})=>poser('fait|'+n.id,{e:e.id,v:{a:moi?.nom||'',c,pour:ver(n)}},true));if(f==='faire')f='tout';draw();
+ dire(`${l.length} post-it copié${s} et marqué${s} fait${s}`,()=>{avant.forEach(([id,x])=>poser('fait|'+id,x||{sup:1},true));draw()},20000)}
 function majStat(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===stat(open)))}
 function fiche(){const e=open;neuf=libre=null;$('#dlg').innerHTML=`<div class="d${e.gen?' tg':''}"><div class="big">${e.liste?`<div class="mg">${e.liste.map(x=>`<button data-o="${esc(x.id)}"><img loading="lazy" src="captures/mini/${esc(x.id)}.webp" alt="" width="560" height="350">${marques(...cpt([x]),true)}<b>${esc(nom(x))}</b><small>${esc(x.chemin.slice(x.module?2:1,-1).join(' › '))}</small></button>`).join('')}</div>`:e.gen?'<p style="color:var(--mut)">Notez ici tout ce qui concerne l’ensemble du logiciel.</p>':`<img src="captures/${esc(e.id)}.jpg" alt="Capture de l’écran ${esc(e.chemin.join(', '))}">`}</div><div class="side">
  <div class="outils"><button class="ic" data-n="-1" aria-label="Écran précédent">${G}</button><button class="ic" data-n="1" aria-label="Écran suivant">${D}</button><div class="etat"></div><button class="ic" data-x aria-label="Fermer">${X}</button></div>
@@ -228,9 +236,9 @@ const pas=n=>{const m=mots(),l=suite().filter(e=>e===open||voit(e,m)),i=l.indexO
 function poser(id,x,vite){file.set(id,x);if(essai){T=tout();base=T;file=new Map();mem.set('essai',[...base])}else{T=tout();mem.set('file',[...file])}
  etat();clearTimeout(tm);if(!essai)tm=setTimeout(sync,vite?0:700)}
 const toastEl=$('#toast');
-function dire(t,annuler){const z=toastEl;if(z.matches(':popover-open'))z.hidePopover();(open?$('#dlg'):document.body).append(z);z.innerHTML=`<span>${esc(t)}</span>${annuler?'<button>Annuler</button>':'<span style="width:12px"></span>'}`;if(annuler)z.querySelector('button').onclick=()=>{annuler();z.hidePopover()};z.showPopover();clearTimeout(dire.t);dire.t=setTimeout(()=>z.matches(':popover-open')&&z.hidePopover(),6000)}
+function dire(t,annuler,ms=6000){const z=toastEl;if(z.matches(':popover-open'))z.hidePopover();(open?$('#dlg'):document.body).append(z);z.innerHTML=`<span>${esc(t)}</span>${annuler?'<button>Annuler</button>':'<span style="width:12px"></span>'}`;if(annuler)z.querySelector('button').onclick=()=>{annuler();z.hidePopover()};z.showPopover();clearTimeout(dire.t);dire.t=setTimeout(()=>z.matches(':popover-open')&&z.hidePopover(),ms)}
 
-async function sync(){if(essai||!moi||occupe)return;const env=[...file].slice(0,100);occupe=env.length?'envoi':'lecture';let encore=false;etat();
+async function sync(){if(essai||!moi||occupe)return;const env=[...file].slice(0,40);occupe=env.length?'envoi':'lecture';let encore=false;etat();
  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),30000);
   // text/plain : le navigateur parle à Google sans demande préalable, que Google refuserait.
   const r=await(await fetch(URLS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:c.signal,body:JSON.stringify({code:moi.code,rev,ops:env.map(([id,x])=>({id,...x}))})})).json();clearTimeout(k);
@@ -255,6 +263,7 @@ document.addEventListener('click',ev=>{if(ev.target===$('#dlg'))return $('#dlg')
  else if(d.s){if(d.s!==stat(open))poser('statut|'+open.id,{e:open.id,v:{s:d.s,a:moi?.nom||'',m:Date.now()}},true);majStat()}
  else if('plus' in d){if(!neuf)neuf=nid();libre=neuf;majNotes();const t=document.getElementById(neuf);t.focus();t.scrollIntoView({block:'nearest'})}
  else if('cp' in d)copier(b);
+ else if('tc' in d)toutCopier();
  else if('ft' in d){const id=b.closest('.note').dataset.id,n=notes(open).find(x=>x.id===id);if(!n)return;poser('fait|'+id,fait(n)?{sup:1}:{e:open.id,v:{a:moi?.nom||'',c:Date.now(),pour:ver(n)}},true);majNotes()}
  else if('cad' in d){const id=b.closest('.note').dataset.id;libre=libre===id?null:id;majNotes();if(libre){const t=document.getElementById(id);t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
  else if('del' in d){const id=b.closest('.note').dataset.id,x=T.get(id),k='fait|'+id,y=T.get(k);if(id!==libre)return;libre=null;b.closest('.note').remove();poser(id,{sup:1},true);if(y)poser(k,{sup:1},true);majNotes();dire('Post-it supprimé',()=>{poser(id,x,true);if(y)poser(k,y,true);if(open)majNotes();else draw()})}});
