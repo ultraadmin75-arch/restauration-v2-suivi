@@ -17,3 +17,7 @@
 ## Navigation de la page
 
 Accueil (`location.hash` vide), une vue par rubrique (`#rubrique-salle`), un écran ou un retour global ouvert (`#identifiant`). Le logo et « Toutes les rubriques » ramènent à l'accueil. Les icônes sont dessinées dans `IC` (index.html), aux couleurs des modules du logiciel.
+
+## Espace Idées
+
+`#idees` et `#idee-…`. Une idée, des critiques, des réponses : aucun « à faire », aucun statut. Dans l'onglet « Données » du Sheet : `i-…` pour une idée (`t` titre, `d` description), `k-…` pour une critique (`i` = l'idée) ou une réponse (`p` = la critique). Le script Google n'a pas eu besoin de changer.
