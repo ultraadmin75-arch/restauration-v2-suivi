@@ -738,58 +738,69 @@
   ]
  },
  {
-  "id": "base-ingredients-fiche-infos-de-base",
+  "id": "base-ingredients-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Ingrédients",
    "Fiche",
-   "Infos de base"
+   "Info"
   ]
  },
  {
-  "id": "base-ingredients-fiche-toutes-les-infos",
+  "id": "base-ingredients-fiche-format",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Ingrédients",
    "Fiche",
-   "Toutes les infos"
+   "Format"
   ]
  },
  {
-  "id": "base-ingredients-fiche-menu",
+  "id": "base-ingredients-fiche-prix",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Ingrédients",
    "Fiche",
-   "Menu"
+   "Prix"
   ]
  },
  {
-  "id": "base-ingredients-fiche-achats",
+  "id": "base-ingredients-fiche-stock",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Ingrédients",
    "Fiche",
-   "Achats"
+   "Stock"
   ]
  },
  {
-  "id": "base-ingredients-fiche-cuisine",
+  "id": "base-ingredients-fiche-hygiene",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Ingrédients",
    "Fiche",
-   "Cuisine"
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-ingredients-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Ingrédients",
+   "Fiche",
+   "Statistiques"
   ]
  },
  {
@@ -802,47 +813,155 @@
   ]
  },
  {
-  "id": "base-fournitures-fiche-infos-de-base",
+  "id": "base-fournitures-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournitures",
    "Fiche",
-   "Infos de base"
+   "Info"
   ]
  },
  {
-  "id": "base-fournitures-fiche-toutes-les-infos",
+  "id": "base-fournitures-fiche-format",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournitures",
    "Fiche",
-   "Toutes les infos"
+   "Format"
   ]
  },
  {
-  "id": "base-fournitures-fiche-achats",
+  "id": "base-fournitures-fiche-prix",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournitures",
    "Fiche",
-   "Achats"
+   "Prix"
   ]
  },
  {
-  "id": "base-fournitures-fiche-cuisine",
+  "id": "base-fournitures-fiche-stock",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournitures",
    "Fiche",
-   "Cuisine"
+   "Stock"
+  ]
+ },
+ {
+  "id": "base-fournitures-fiche-hygiene",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournitures",
+   "Fiche",
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-fournitures-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournitures",
+   "Fiche",
+   "Statistiques"
+  ]
+ },
+ {
+  "id": "base-preparations",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations"
+  ]
+ },
+ {
+  "id": "base-preparations-fiche-info",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations",
+   "Fiche",
+   "Info"
+  ]
+ },
+ {
+  "id": "base-preparations-fiche-recette",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations",
+   "Fiche",
+   "Recette"
+  ]
+ },
+ {
+  "id": "base-preparations-fiche-format",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations",
+   "Fiche",
+   "Format"
+  ]
+ },
+ {
+  "id": "base-preparations-fiche-prix",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations",
+   "Fiche",
+   "Prix"
+  ]
+ },
+ {
+  "id": "base-preparations-fiche-stock",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations",
+   "Fiche",
+   "Stock"
+  ]
+ },
+ {
+  "id": "base-preparations-fiche-hygiene",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations",
+   "Fiche",
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-preparations-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Préparations",
+   "Fiche",
+   "Statistiques"
   ]
  },
  {
@@ -855,80 +974,80 @@
   ]
  },
  {
-  "id": "base-plats-fiche-infos-de-base",
+  "id": "base-plats-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Plats",
    "Fiche",
-   "Infos de base"
+   "Info"
   ]
  },
  {
-  "id": "base-plats-fiche-toutes-les-infos",
+  "id": "base-plats-fiche-recette",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Plats",
    "Fiche",
-   "Toutes les infos"
+   "Recette"
   ]
  },
  {
-  "id": "base-plats-fiche-menu",
+  "id": "base-plats-fiche-format",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Plats",
    "Fiche",
-   "Menu"
+   "Format"
   ]
  },
  {
-  "id": "base-plats-fiche-salle",
+  "id": "base-plats-fiche-prix",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Plats",
    "Fiche",
-   "Salle"
+   "Prix"
   ]
  },
  {
-  "id": "base-plats-fiche-cuisine",
+  "id": "base-plats-fiche-stock",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Plats",
    "Fiche",
-   "Cuisine"
+   "Stock"
   ]
  },
  {
-  "id": "base-plats-fiche-achats",
+  "id": "base-plats-fiche-hygiene",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Plats",
    "Fiche",
-   "Achats"
+   "Hygiène"
   ]
  },
  {
-  "id": "base-plats-fiche-clients-a-decouvrir",
+  "id": "base-plats-fiche-statistiques",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Plats",
    "Fiche",
-   "Clients (à découvrir)"
+   "Statistiques"
   ]
  },
  {
@@ -941,58 +1060,69 @@
   ]
  },
  {
-  "id": "base-menus-fiche-infos-de-base",
+  "id": "base-menus-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Menus",
    "Fiche",
-   "Infos de base"
+   "Info"
   ]
  },
  {
-  "id": "base-menus-fiche-toutes-les-infos",
+  "id": "base-menus-fiche-format",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Menus",
    "Fiche",
-   "Toutes les infos"
+   "Format"
   ]
  },
  {
-  "id": "base-menus-fiche-menu",
+  "id": "base-menus-fiche-prix",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Menus",
    "Fiche",
-   "Menu"
+   "Prix"
   ]
  },
  {
-  "id": "base-menus-fiche-salle",
+  "id": "base-menus-fiche-stock",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Menus",
    "Fiche",
-   "Salle"
+   "Stock"
   ]
  },
  {
-  "id": "base-menus-fiche-achats",
+  "id": "base-menus-fiche-hygiene",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Menus",
    "Fiche",
-   "Achats"
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-menus-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Menus",
+   "Fiche",
+   "Statistiques"
   ]
  },
  {
@@ -1005,47 +1135,69 @@
   ]
  },
  {
-  "id": "base-fournisseurs-fiche-infos-de-base",
+  "id": "base-fournisseurs-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournisseurs",
    "Fiche",
-   "Infos de base"
+   "Info"
   ]
  },
  {
-  "id": "base-fournisseurs-fiche-toutes-les-infos",
+  "id": "base-fournisseurs-fiche-format",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournisseurs",
    "Fiche",
-   "Toutes les infos"
+   "Format"
   ]
  },
  {
-  "id": "base-fournisseurs-fiche-achats",
+  "id": "base-fournisseurs-fiche-prix",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournisseurs",
    "Fiche",
-   "Achats"
+   "Prix"
   ]
  },
  {
-  "id": "base-fournisseurs-fiche-finance-a-decouvrir",
+  "id": "base-fournisseurs-fiche-stock",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Fournisseurs",
    "Fiche",
-   "Finance (à découvrir)"
+   "Stock"
+  ]
+ },
+ {
+  "id": "base-fournisseurs-fiche-hygiene",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournisseurs",
+   "Fiche",
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-fournisseurs-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Fournisseurs",
+   "Fiche",
+   "Statistiques"
   ]
  },
  {
@@ -1058,13 +1210,69 @@
   ]
  },
  {
-  "id": "base-personnel-fiche",
+  "id": "base-personnel-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Personnel",
-   "Fiche"
+   "Fiche",
+   "Info"
+  ]
+ },
+ {
+  "id": "base-personnel-fiche-format",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Personnel",
+   "Fiche",
+   "Format"
+  ]
+ },
+ {
+  "id": "base-personnel-fiche-prix",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Personnel",
+   "Fiche",
+   "Prix"
+  ]
+ },
+ {
+  "id": "base-personnel-fiche-stock",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Personnel",
+   "Fiche",
+   "Stock"
+  ]
+ },
+ {
+  "id": "base-personnel-fiche-hygiene",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Personnel",
+   "Fiche",
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-personnel-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Personnel",
+   "Fiche",
+   "Statistiques"
   ]
  },
  {
@@ -1077,58 +1285,69 @@
   ]
  },
  {
-  "id": "base-clients-fiche-infos-de-base",
+  "id": "base-clients-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Clients",
    "Fiche",
-   "Infos de base"
+   "Info"
   ]
  },
  {
-  "id": "base-clients-fiche-toutes-les-infos",
+  "id": "base-clients-fiche-format",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Clients",
    "Fiche",
-   "Toutes les infos"
+   "Format"
   ]
  },
  {
-  "id": "base-clients-fiche-menu",
+  "id": "base-clients-fiche-prix",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Clients",
    "Fiche",
-   "Menu"
+   "Prix"
   ]
  },
  {
-  "id": "base-clients-fiche-salle",
+  "id": "base-clients-fiche-stock",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Clients",
    "Fiche",
-   "Salle"
+   "Stock"
   ]
  },
  {
-  "id": "base-clients-fiche-clients-a-decouvrir",
+  "id": "base-clients-fiche-hygiene",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Clients",
    "Fiche",
-   "Clients (à découvrir)"
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-clients-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Clients",
+   "Fiche",
+   "Statistiques"
   ]
  },
  {
@@ -1141,13 +1360,69 @@
   ]
  },
  {
-  "id": "base-appareils-fiche",
+  "id": "base-appareils-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Appareils",
-   "Fiche"
+   "Fiche",
+   "Info"
+  ]
+ },
+ {
+  "id": "base-appareils-fiche-format",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Appareils",
+   "Fiche",
+   "Format"
+  ]
+ },
+ {
+  "id": "base-appareils-fiche-prix",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Appareils",
+   "Fiche",
+   "Prix"
+  ]
+ },
+ {
+  "id": "base-appareils-fiche-stock",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Appareils",
+   "Fiche",
+   "Stock"
+  ]
+ },
+ {
+  "id": "base-appareils-fiche-hygiene",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Appareils",
+   "Fiche",
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-appareils-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Appareils",
+   "Fiche",
+   "Statistiques"
   ]
  },
  {
@@ -1160,47 +1435,109 @@
   ]
  },
  {
-  "id": "base-depenses-exceptionnelles-fiche-infos-de-base",
+  "id": "base-depenses-exceptionnelles-fiche-info",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Dépenses exceptionnelles",
    "Fiche",
-   "Infos de base"
+   "Info"
   ]
  },
  {
-  "id": "base-depenses-exceptionnelles-fiche-toutes-les-infos",
+  "id": "base-depenses-exceptionnelles-fiche-format",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Dépenses exceptionnelles",
    "Fiche",
-   "Toutes les infos"
+   "Format"
   ]
  },
  {
-  "id": "base-depenses-exceptionnelles-fiche-achats",
+  "id": "base-depenses-exceptionnelles-fiche-prix",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Dépenses exceptionnelles",
    "Fiche",
-   "Achats"
+   "Prix"
   ]
  },
  {
-  "id": "base-depenses-exceptionnelles-fiche-finance-a-decouvrir",
+  "id": "base-depenses-exceptionnelles-fiche-stock",
   "groupe": "base",
   "module": "",
   "chemin": [
    "Base",
    "Dépenses exceptionnelles",
    "Fiche",
-   "Finance (à découvrir)"
+   "Stock"
+  ]
+ },
+ {
+  "id": "base-depenses-exceptionnelles-fiche-hygiene",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Dépenses exceptionnelles",
+   "Fiche",
+   "Hygiène"
+  ]
+ },
+ {
+  "id": "base-depenses-exceptionnelles-fiche-statistiques",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Dépenses exceptionnelles",
+   "Fiche",
+   "Statistiques"
+  ]
+ },
+ {
+  "id": "base-cartes-des-fiches-tableau-des-cartes",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Cartes des fiches",
+   "Tableau des cartes"
+  ]
+ },
+ {
+  "id": "base-cartes-des-fiches-parametrer-une-carte",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Cartes des fiches",
+   "Paramétrer une carte"
+  ]
+ },
+ {
+  "id": "base-cartes-des-fiches-ajouter-une-carte",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Cartes des fiches",
+   "Ajouter une carte"
+  ]
+ },
+ {
+  "id": "base-cartes-des-fiches-ajouter-une-caracteristique",
+  "groupe": "base",
+  "module": "",
+  "chemin": [
+   "Base",
+   "Cartes des fiches",
+   "Ajouter une caractéristique"
   ]
  },
  {

@@ -7,9 +7,12 @@
 - Un écran passe à « validé » seulement quand l'équipe le décide.
 - Design : très simple, un geste par action, texte clair. Vérifier sur ordinateur et téléphone.
 
-## Refaire les captures
+## Mettre à jour quand le logiciel change
 
-`python3 outils/captures.py CHEMIN/logiciel-restauration-v2/index.html` (Python, Playwright, Pillow). Un nouvel écran s'ajoute dans la liste `E` du script. L'identifiant vient du nom de l'écran : si un écran est renommé, ses post-it restent sous l'ancien identifiant dans le Sheet et doivent être déplacés.
+1. Récupérer la dernière version de `logiciel-restauration-v2` (lecture seule) et repérer les nouveaux écrans, types de fiche, onglets et fenêtres.
+2. Compléter la liste `E` dans `outils/captures.py`, puis lancer `python3 outils/captures.py CHEMIN/logiciel-restauration-v2/index.html` (Python, Playwright, Pillow ; polices Red Hat, Caveat et Space Grotesk installées si le réseau bloque Google Fonts).
+3. **Ne perdre aucun post-it.** Le script liste les écrans disparus. Pour chaque « À RACCROCHER », ajouter dans `anciens.json` : ancien identifiant, `vers` (nouvel identifiant) et `nom` (ancien nom affiché). Si un écran cible disparaît à son tour, corriger aussi les `vers`. Sans cela, ses post-it s'affichent dans « Toute l'application ».
+4. Ne rien modifier dans le Google Sheet.
 
 ## Navigation de la page
 

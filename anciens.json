@@ -1,0 +1,146 @@
+{
+ "base-ingredients-fiche-infos-de-base": {
+  "vers": "base-ingredients-fiche-info",
+  "nom": "Fiche › Infos de base"
+ },
+ "base-ingredients-fiche-toutes-les-infos": {
+  "vers": "base-ingredients-fiche-info",
+  "nom": "Fiche › Toutes les infos"
+ },
+ "base-ingredients-fiche-menu": {
+  "vers": "base-ingredients-fiche-info",
+  "nom": "Fiche › Menu"
+ },
+ "base-ingredients-fiche-achats": {
+  "vers": "base-ingredients-fiche-prix",
+  "nom": "Fiche › Achats"
+ },
+ "base-ingredients-fiche-cuisine": {
+  "vers": "base-ingredients-fiche-hygiene",
+  "nom": "Fiche › Cuisine"
+ },
+ "base-fournitures-fiche-infos-de-base": {
+  "vers": "base-fournitures-fiche-info",
+  "nom": "Fiche › Infos de base"
+ },
+ "base-fournitures-fiche-toutes-les-infos": {
+  "vers": "base-fournitures-fiche-info",
+  "nom": "Fiche › Toutes les infos"
+ },
+ "base-fournitures-fiche-achats": {
+  "vers": "base-fournitures-fiche-prix",
+  "nom": "Fiche › Achats"
+ },
+ "base-fournitures-fiche-cuisine": {
+  "vers": "base-fournitures-fiche-hygiene",
+  "nom": "Fiche › Cuisine"
+ },
+ "base-plats-fiche-infos-de-base": {
+  "vers": "base-plats-fiche-info",
+  "nom": "Fiche › Infos de base"
+ },
+ "base-plats-fiche-toutes-les-infos": {
+  "vers": "base-plats-fiche-info",
+  "nom": "Fiche › Toutes les infos"
+ },
+ "base-plats-fiche-menu": {
+  "vers": "base-plats-fiche-info",
+  "nom": "Fiche › Menu"
+ },
+ "base-plats-fiche-salle": {
+  "vers": "base-plats-fiche-prix",
+  "nom": "Fiche › Salle"
+ },
+ "base-plats-fiche-cuisine": {
+  "vers": "base-plats-fiche-hygiene",
+  "nom": "Fiche › Cuisine"
+ },
+ "base-plats-fiche-achats": {
+  "vers": "base-plats-fiche-prix",
+  "nom": "Fiche › Achats"
+ },
+ "base-plats-fiche-clients-a-decouvrir": {
+  "vers": "base-plats-fiche-statistiques",
+  "nom": "Fiche › Clients (à découvrir)"
+ },
+ "base-menus-fiche-infos-de-base": {
+  "vers": "base-menus-fiche-info",
+  "nom": "Fiche › Infos de base"
+ },
+ "base-menus-fiche-toutes-les-infos": {
+  "vers": "base-menus-fiche-info",
+  "nom": "Fiche › Toutes les infos"
+ },
+ "base-menus-fiche-menu": {
+  "vers": "base-menus-fiche-info",
+  "nom": "Fiche › Menu"
+ },
+ "base-menus-fiche-salle": {
+  "vers": "base-menus-fiche-prix",
+  "nom": "Fiche › Salle"
+ },
+ "base-menus-fiche-achats": {
+  "vers": "base-menus-fiche-prix",
+  "nom": "Fiche › Achats"
+ },
+ "base-fournisseurs-fiche-infos-de-base": {
+  "vers": "base-fournisseurs-fiche-info",
+  "nom": "Fiche › Infos de base"
+ },
+ "base-fournisseurs-fiche-toutes-les-infos": {
+  "vers": "base-fournisseurs-fiche-info",
+  "nom": "Fiche › Toutes les infos"
+ },
+ "base-fournisseurs-fiche-achats": {
+  "vers": "base-fournisseurs-fiche-prix",
+  "nom": "Fiche › Achats"
+ },
+ "base-fournisseurs-fiche-finance-a-decouvrir": {
+  "vers": "base-fournisseurs-fiche-statistiques",
+  "nom": "Fiche › Finance (à découvrir)"
+ },
+ "base-personnel-fiche": {
+  "vers": "base-personnel-fiche-info",
+  "nom": "Fiche"
+ },
+ "base-clients-fiche-infos-de-base": {
+  "vers": "base-clients-fiche-info",
+  "nom": "Fiche › Infos de base"
+ },
+ "base-clients-fiche-toutes-les-infos": {
+  "vers": "base-clients-fiche-info",
+  "nom": "Fiche › Toutes les infos"
+ },
+ "base-clients-fiche-menu": {
+  "vers": "base-clients-fiche-info",
+  "nom": "Fiche › Menu"
+ },
+ "base-clients-fiche-salle": {
+  "vers": "base-clients-fiche-prix",
+  "nom": "Fiche › Salle"
+ },
+ "base-clients-fiche-clients-a-decouvrir": {
+  "vers": "base-clients-fiche-statistiques",
+  "nom": "Fiche › Clients (à découvrir)"
+ },
+ "base-appareils-fiche": {
+  "vers": "base-appareils-fiche-info",
+  "nom": "Fiche"
+ },
+ "base-depenses-exceptionnelles-fiche-infos-de-base": {
+  "vers": "base-depenses-exceptionnelles-fiche-info",
+  "nom": "Fiche › Infos de base"
+ },
+ "base-depenses-exceptionnelles-fiche-toutes-les-infos": {
+  "vers": "base-depenses-exceptionnelles-fiche-info",
+  "nom": "Fiche › Toutes les infos"
+ },
+ "base-depenses-exceptionnelles-fiche-achats": {
+  "vers": "base-depenses-exceptionnelles-fiche-prix",
+  "nom": "Fiche › Achats"
+ },
+ "base-depenses-exceptionnelles-fiche-finance-a-decouvrir": {
+  "vers": "base-depenses-exceptionnelles-fiche-statistiques",
+  "nom": "Fiche › Finance (à découvrir)"
+ }
+}

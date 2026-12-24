@@ -151,14 +151,18 @@ const IC={
 const ico=k=>`<span class="ico" style="background:${IC[k][0]}">${svg(IC[k][1])}</span>`;
 const ST={ok:['Validé','Validés',V],cours:['En cours','En cours',H],non:['Pas validé','Pas validés',X]},SK=['ok','cours','non'];
 const SEC=[['accueil','Accueil',e=>e.groupe==='accueil'],['modules','Modules',e=>e.groupe==='modules'&&!e.module],...[['salle','Salle & encaissement','caisse'],['cuisine','Cuisine & hygiène','cuisine'],['menu','Menu & commandes','carte'],['achats','Achats & stocks','achats'],['equipe','Équipe & accès','equipe'],['clients','Clients & fidélité','fidelite'],['finance','Finance','finance']].map(([k,t,m])=>[k,t,e=>e.module===m]),['base','Base',e=>e.groupe==='base'],['compte','Compte',e=>e.groupe==='compte'],['postes','Postes du personnel',e=>e.groupe==='postes']];
-const GEN={id:'general',chemin:['Toute l’application'],gen:1,txt:'Pour les idées qui ne concernent pas un écran précis'},MAX=20000,URLS=window.SUIVI_URL||'',essai=!URLS;
+const IMGV='45146bf4',GEN={id:'general',chemin:['Toute l’application'],gen:1,txt:'Pour les idées qui ne concernent pas un écran précis'},MAX=20000,URLS=window.SUIVI_URL||'',essai=!URLS;
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('suivi.'+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem('suivi.'+k,JSON.stringify(v))}catch(_){}}};
-let E=[],TOUT=[],rub=null,venu=null,ysauve=0,base=new Map(essai?mem.get('essai',[]):[]),file=new Map(mem.get('file',[])),rev='',moi=mem.get('moi',null),f='tout',open=null,neuf=null,occupe=false,lu=essai,panne=false,tm,libre=null;
+let E=[],TOUT=[],ANC={},rub=null,venu=null,ysauve=0,base=new Map(essai?mem.get('essai',[]):[]),file=new Map(mem.get('file',[])),rev='',moi=mem.get('moi',null),f='tout',open=null,neuf=null,occupe=false,lu=essai,panne=false,tm,libre=null;
 // Ce qu'on voit : les données communes, plus ce que cet appareil n'a pas encore envoyé.
 const tout=()=>{const m=new Map(base);for(const [k,x] of file)x.sup?m.delete(k):m.set(k,x);return m};
 let T=tout();
-const stat=e=>{const s=T.get('statut|'+e.id)?.v?.s;return ST[s]?s:'non'};
-const notes=e=>[...T].filter(([k,x])=>(x.e===e.id||x.e==='bdd-'+e.id)&&k.startsWith('p-')).map(([id,x])=>({id,...x.v})).sort((a,b)=>(b.c||0)-(a.c||0));
+// Un post-it n'est jamais perdu : si son écran a changé de nom (anciens.json), il suit ; s'il n'existe plus, il va dans « Toute l'application ».
+const vivant=i=>TOUT.some(e=>e.id===i)||E.some(e=>e.id===i),nu=i=>String(i).replace(/^bdd-(?!general$)/,'');
+let ou=new Map();const chez=i=>{if(!ou.has(i)){const n=nu(i),v=vivant(n)?n:ANC[n]?.vers;ou.set(i,v&&vivant(v)?v:'general')}return ou.get(i)};
+const origine=i=>{const n=nu(i);return vivant(n)?'':ANC[n]?.nom||n};
+const stat=e=>{const s=(T.get('statut|'+e.id)||Object.keys(ANC).filter(i=>ANC[i].vers===e.id).map(i=>T.get('statut|'+i)).find(Boolean))?.v?.s;return ST[s]?s:'non'};
+const notes=e=>[...T].filter(([k,x])=>k.startsWith('p-')&&chez(x.e)===e.id).map(([id,x])=>({id,...x.v,o:origine(x.e)})).sort((a,b)=>(b.c||0)-(a.c||0));
 const ver=n=>n.m||n.c||0,fait=n=>{const x=T.get('fait|'+n.id)?.v;return x&&x.pour===ver(n)?x:null},reste=e=>notes(e).filter(n=>!fait(n)).length;
 const nom=e=>e.chemin.at(-1),par=e=>e.chemin.slice(0,-1).join(' › ');
 // Une ligne « toute la rubrique » par rubrique. Celle de Base garde l'identifiant de la première version.
@@ -177,7 +181,7 @@ function etat(){const n=file.size;const [t,c]=essai?['Mode essai : enregistré s
 const marques=(w,k,court)=>w||k?`<span class="mq">${w?`<span class="mj" title="${w} post-it à faire">${NT}${w}${court?'':' à faire'}</span>`:''}${k?`<span class="mf" title="${k} post-it fait${k>1?'s':''}">${OKD}${k}${court?'':k>1?' faits':' fait'}</span>`:''}</span>`:'';
 const cpt=l=>l.reduce((a,e)=>{const w=reste(e);return[a[0]+w,a[1]+notes(e).length-w]},[0,0]);
 const pied=(e,m=true)=>{const s=stat(e);return`<span class="pd"><span class="pill ${s}">${ST[s][2]}${ST[s][0]}</span>${m?marques(...cpt([e])):''}</span>`};
-const carte=e=>`<button class="card" data-o="${esc(e.id)}"><img loading="lazy" src="captures/mini/${esc(e.id)}.webp" alt="" width="560" height="350">${marques(...cpt([e]))}<span class="tx"><small>${esc(par(e))}</small><b>${esc(nom(e))}</b>${pied(e,false)}</span></button>`;
+const carte=e=>`<button class="card" data-o="${esc(e.id)}"><img loading="lazy" src="captures/mini/${esc(e.id)}.webp?${IMGV}" alt="" width="560" height="350">${marques(...cpt([e]))}<span class="tx"><small>${esc(par(e))}</small><b>${esc(nom(e))}</b>${pied(e,false)}</span></button>`;
 const barre=l=>`<span class="mini" aria-hidden="true">${SK.map(k=>{const c=l.filter(e=>stat(e)===k).length;return c?`<i class="${k}" style="flex:${c}"></i>`:''}).join('')}</span>`;
 const pl=(n,m)=>`${n} ${m}${n>1?'s':''}`;
 // Le bloc « retour global » : un post-it sur l'ensemble, avec les derniers déjà écrits.
@@ -213,26 +217,26 @@ function majNotes(){const z=$('#notes');if(!z)return;const l=notes(open);if(T.ha
   if(z.children[i]!==d&&!(z.contains(act)&&d.contains(act)))z.insertBefore(d,z.children[i]||null);
   const x=l.find(n=>n.id===id),t=d.querySelector('textarea');const F=x&&fait(x),L=id===libre;d.className='note '+teinte(x?x.a:moi?.nom)+(F?' fini':'')+(L?' libre':'');d.lastChild.hidden=!x;t.readOnly=!L;d.querySelector('.del').hidden=!L;
   const c=d.querySelector('.cad');c.title=L?'Verrouiller':'Modifier ou supprimer';c.setAttribute('aria-label',L?'Verrouiller ce post-it':'Déverrouiller pour modifier ou supprimer');
-  if(x){if(t!==act&&t.value!==x.t)t.value=x.t;d.querySelector('small').textContent=[x.a,quand(x.c)+(x.m-x.c>12e4?', modifié':'')].filter(Boolean).join(' · ')+(F?` · Fait${F.a?' par '+F.a:''} ${quand(F.c)}`:'');const h=F?OKD+'Fait':RD+'À faire',z=d.querySelector('.ft');if(z.dataset.h!==(F?'1':'0')){z.dataset.h=F?'1':'0';z.innerHTML=h;z.setAttribute('aria-pressed',!!F);z.title=F?'Remettre à faire':'Marquer comme fait'}}haut(t)})}
+  if(x){if(t!==act&&t.value!==x.t)t.value=x.t;d.querySelector('small').textContent=[x.a,quand(x.c)+(x.m-x.c>12e4?', modifié':'')].filter(Boolean).join(' · ')+(F?` · Fait${F.a?' par '+F.a:''} ${quand(F.c)}`:'')+(x.o?` · écrit sur l’ancien « ${x.o} »`:'');const h=F?OKD+'Fait':RD+'À faire',z=d.querySelector('.ft');if(z.dataset.h!==(F?'1':'0')){z.dataset.h=F?'1':'0';z.innerHTML=h;z.setAttribute('aria-pressed',!!F);z.title=F?'Remettre à faire':'Marquer comme fait'}}haut(t)})}
 // Le texte copié dit toujours de quel écran il vient.
-const enTete=e=>`Nouvelle modification et remarque pour : ${e.chemin.join(' › ')}`;
+const enTete=(e,n)=>`Nouvelle modification et remarque pour : ${e.chemin.join(' › ')}${n?.o?`\n(écrit sur l’ancien écran « ${n.o} », remplacé depuis)`:''}`;
 async function presse(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const z=document.createElement('textarea');z.value=t;z.style.cssText='position:fixed;opacity:0';(open?$('#dlg'):document.body).append(z);z.select();const ok=document.execCommand('copy');z.remove();return ok}}
 async function copier(b){const id=b.closest('.note').dataset.id,v=T.get(id)?.v;if(!v)return;
- if(!await presse(enTete(open)+'\n\n'+v.t))return dire('La copie n’a pas marché. Sélectionnez le texte à la main.');const w=b.querySelector('span');w.textContent='Copié';b.firstChild.outerHTML=V;clearTimeout(b.t);b.t=setTimeout(()=>{w.textContent='Copier';b.firstChild.outerHTML=CP},1800)}
+ if(!await presse(enTete(open,{o:origine(T.get(id).e)})+'\n\n'+v.t))return dire('La copie n’a pas marché. Sélectionnez le texte à la main.');const w=b.querySelector('span');w.textContent='Copié';b.firstChild.outerHTML=V;clearTimeout(b.t);b.t=setTimeout(()=>{w.textContent='Copier';b.firstChild.outerHTML=CP},1800)}
 // Tout ce qui reste à faire, dans l'ordre de la page. Rien n'est marqué fait tant que la copie n'a pas réussi.
 const aFaire=()=>suite().flatMap(e=>notes(e).filter(n=>!fait(n)&&String(n.t).trim()).reverse().map(n=>({e,n})));
 async function toutCopier(){const l=aFaire();if(!l.length)return;const s=l.length>1?'s':'',ou=rub?sec(rub)[1]:'Restauration V2';
- const t=`${l.length} modification${s} à faire : ${ou}\n\n`+l.map(({e,n},i)=>`${i+1}. ${enTete(e)}\n\n${String(n.t).trim()}`).join('\n\n----------\n\n');
+ const t=`${l.length} modification${s} à faire : ${ou}\n\n`+l.map(({e,n},i)=>`${i+1}. ${enTete(e,n)}\n\n${String(n.t).trim()}`).join('\n\n----------\n\n');
  if(!await presse(t))return dire('La copie n’a pas marché. Rien n’a été marqué fait.');
  const c=Date.now(),avant=l.map(({n})=>[n.id,T.get('fait|'+n.id)]);l.forEach(({e,n})=>poser('fait|'+n.id,{e:e.id,v:{a:moi?.nom||'',c,pour:ver(n)}},true));if(f==='faire')f='tout';draw();
  dire(`${l.length} post-it copié${s} et marqué${s} fait${s}`,()=>{avant.forEach(([id,x])=>poser('fait|'+id,x||{sup:1},true));draw()},20000)}
 function majStat(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===stat(open)))}
-function fiche(){const e=open;neuf=libre=null;$('#dlg').innerHTML=`<div class="d${e.gen?' tg':''}"><div class="big">${e.liste?`<div class="mg">${e.liste.map(x=>`<button data-o="${esc(x.id)}"><img loading="lazy" src="captures/mini/${esc(x.id)}.webp" alt="" width="560" height="350">${marques(...cpt([x]),true)}<b>${esc(nom(x))}</b><small>${esc(x.chemin.slice(x.module?2:1,-1).join(' › '))}</small></button>`).join('')}</div>`:e.gen?'<p style="color:var(--mut)">Notez ici tout ce qui concerne l’ensemble du logiciel.</p>':`<img src="captures/${esc(e.id)}.jpg" alt="Capture de l’écran ${esc(e.chemin.join(', '))}">`}</div><div class="side">
+function fiche(){const e=open;neuf=libre=null;$('#dlg').innerHTML=`<div class="d${e.gen?' tg':''}"><div class="big">${e.liste?`<div class="mg">${e.liste.map(x=>`<button data-o="${esc(x.id)}"><img loading="lazy" src="captures/mini/${esc(x.id)}.webp?${IMGV}" alt="" width="560" height="350">${marques(...cpt([x]),true)}<b>${esc(nom(x))}</b><small>${esc(x.chemin.slice(x.module?2:1,-1).join(' › '))}</small></button>`).join('')}</div>`:e.gen?'<p style="color:var(--mut)">Notez ici tout ce qui concerne l’ensemble du logiciel.</p>':`<img src="captures/${esc(e.id)}.jpg?${IMGV}" alt="Capture de l’écran ${esc(e.chemin.join(', '))}">`}</div><div class="side">
  <div class="outils"><button class="ic" data-n="-1" aria-label="Écran précédent">${G}</button><button class="ic" data-n="1" aria-label="Écran suivant">${D}</button><div class="etat"></div><button class="ic" data-x aria-label="Fermer">${X}</button></div>
  ${venu&&venu!==e?`<button class="back" data-o="${venu.id}">${G}${esc(venu.nom)}</button>`:''}<small>${esc(par(e))||'Idées générales'}</small><h2 id="dt">${esc(nom(e))}</h2>
  <div class="seg st" role="group" aria-label="Statut">${SK.map(k=>`<button class="${k}" data-s="${k}">${ST[k][2]}${ST[k][0]}</button>`).join('')}</div><button class="plus" data-plus>${P} Nouveau post-it</button><div class="notes" id="notes"></div></div></div>`;
  if(!$('#dlg').open)$('#dlg').showModal();majStat();majNotes();etat()}
-const go=id=>{if(id==='bdd')id='bdd-general';const e=[...TOUT,...E].find(x=>x.id===id)||E.find(x=>'bdd-'+x.id===id);if(e){open=e;try{history.replaceState(null,'','#'+id)}catch(_){}fiche()}};
+const go=id=>{if(id==='bdd')id='bdd-general';const e=[...TOUT,...E].find(x=>x.id===id)||(E.some(x=>'bdd-'+x.id===id)||ANC[nu(id)]?E.find(x=>x.id===chez(id)):null);if(e){open=e;try{history.replaceState(null,'','#'+id)}catch(_){}fiche()}};
 const pas=n=>{const m=mots(),l=suite().filter(e=>e===open||voit(e,m)),i=l.indexOf(open);go(l[(i+n+l.length)%l.length].id)};
 
 function poser(id,x,vite){file.set(id,x);if(essai){T=tout();base=T;file=new Map();mem.set('essai',[...base])}else{T=tout();mem.set('file',[...file])}
@@ -275,14 +279,14 @@ document.addEventListener('pointerdown',sortir);document.addEventListener('focus
 document.addEventListener('click',ev=>{const t=ev.target;if(t.tagName!=='TEXTAREA'||!t.readOnly||t.selectionStart!==t.selectionEnd)return;const c=t.closest('.note').querySelector('.cad');c.classList.remove('non-lu');void c.offsetWidth;c.classList.add('non-lu')});
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='q')return draw();const n=t.closest?.('.note');if(!n)return;haut(t);const id=n.dataset.id,v=T.get(id)?.v;if(id!==libre)return;if(!v&&!t.value.trim())return;
  if(t.value.length>=MAX)dire('Ce post-it est plein. Continuez dans un nouveau.');
- poser(id,{e:open.id,v:v?{...v,t:t.value,m:Date.now()}:{t:t.value,a:moi?.nom||'',c:Date.now()}});if(!v)majNotes()});
+ poser(id,{e:T.get(id)?.e||open.id,v:v?{...v,t:t.value,m:Date.now()}:{t:t.value,a:moi?.nom||'',c:Date.now()}});if(!v)majNotes()});
 document.addEventListener('focusout',ev=>{const n=ev.target.closest?.('.note');if(n&&open)setTimeout(()=>{if(!open)return;const id=n.dataset.id,x=T.get(id);if(!n.contains(document.activeElement)){if(id===neuf&&!x)neuf=null;if(x&&!String(x.v.t).trim())poser(id,{sup:1},true)}majNotes()},0);if(n&&file.size&&!essai){clearTimeout(tm);tm=setTimeout(sync,50)}});
 $('#dlg').addEventListener('close',()=>{open=libre=null;venu=null;try{history.replaceState(null,'',adresse())}catch(_){}draw()});
 addEventListener('popstate',route);
 $('#dlg').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
 addEventListener('beforeunload',e=>{if(file.size&&!essai)e.preventDefault()});
-const charger=()=>fetch('ecrans.json').then(r=>{if(!r.ok)throw 0;return r.json()});
-charger().then(d=>{E=d;TOUT=generaux();draw();if(location.hash)route();if(!essai)moi?.code?sync():connexion()}).catch(()=>{$('#titre').textContent='Les écrans n’ont pas pu être chargés. Rechargez la page.'});
+const lireJ=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),charger=()=>Promise.all([lireJ('ecrans.json'),lireJ('anciens.json')]);
+charger().then(([d,a])=>{E=d;ANC=a;TOUT=generaux();ou.clear();draw();if(location.hash)route();if(!essai)moi?.code?sync():connexion()}).catch(()=>{$('#titre').textContent='Les écrans n’ont pas pu être chargés. Rechargez la page.'});
 setInterval(()=>{if(!document.hidden)sync()},8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
 }
 </script></body></html>

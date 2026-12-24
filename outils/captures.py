@@ -38,10 +38,15 @@ for m, tools in TOOLS.items():
     add('modules', m, ['Modules', n, 'Base'], mod(m, 'fiches'))
     add('modules', m, ['Modules', n, 'Réglages'], mod(m, 'reglages'))
 for m in ['fidelite', 'finance']: add('modules', m, ['Modules', MOD[m]], mod(m))
-FT = [('ing', 'Ingrédients'), ('fourn', 'Fournitures'), ('plat', 'Plats'), ('menu', 'Menus'), ('fsr', 'Fournisseurs'), ('perso', 'Personnel'), ('client', 'Clients'), ('app', 'Appareils'), ('dep', 'Dépenses exceptionnelles')]
+FT = [('ing', 'Ingrédients'), ('fourn', 'Fournitures'), ('prep', 'Préparations'), ('plat', 'Plats'), ('menu', 'Menus'), ('fsr', 'Fournisseurs'), ('perso', 'Personnel'), ('client', 'Clients'), ('app', 'Appareils'), ('dep', 'Dépenses exceptionnelles')]
 for f, n in FT:
     add('base', '', ['Base', n], [nav('fiches'), c('ft', f)])
     add('base', '', ['Base', n, 'Fiche'], [nav('fiches'), c('ft', f), ('c', 'tr.cl[data-a=fiche]')])  # ses onglets sont trouvés tout seuls
+_f = [nav('fiches'), ('c', 'tr.cl[data-a=fiche]')]
+add('base', '', ['Base', 'Cartes des fiches', 'Tableau des cartes'], [nav('fiches'), c('tab4')])
+add('base', '', ['Base', 'Cartes des fiches', 'Paramétrer une carte'], _f + [c('nomC')])
+add('base', '', ['Base', 'Cartes des fiches', 'Ajouter une carte'], _f + [c('cartN')])
+add('base', '', ['Base', 'Cartes des fiches', 'Ajouter une caractéristique'], _f + [c('caracNew')])
 add('base', '', ['Base', 'Nouvelle famille'], [nav('fiches'), c('famNew')])
 add('base', '', ['Base', 'Nouveau type de fiche'], [nav('fiches'), c('typeNew')])
 add('base', '', ['Base', 'Paramétrage des fiches'], [nav('fiches'), c('ftParam')])
@@ -102,6 +107,16 @@ async def main():
                 except Exception as ex: bad.append((' > '.join(path), str(ex).split('\n')[0]))
                 await ctx.close()
         await asyncio.gather(*[one(k, *e) for k, e in enumerate(E) if ONLY in slug(e[2])]); await b.close()
+        if not ONLY:  # écrans disparus : à raccrocher dans anciens.json, sinon leurs post-it s'affichent dans « Toute l'application »
+            vieux = json.loads((OUT / 'ecrans.json').read_text()) if (OUT / 'ecrans.json').exists() else []
+            ids = {r['id'] for x in res for r in x or []}; anc = json.loads((OUT / 'anciens.json').read_text())
+            for e in vieux:
+                if e['id'] not in ids: print('DISPARU' + ('' if e['id'] in anc else ', À RACCROCHER'), e['id'])
+            for f in [*(OUT / 'captures').glob('*.jpg'), *(OUT / 'captures/mini').glob('*.webp')]:
+                if f.stem not in ids and not bad: f.unlink()
         if not ONLY: (OUT / 'ecrans.json').write_text(json.dumps([r for x in res for r in x], ensure_ascii=False, indent=1))
+        import hashlib  # version des images : force les navigateurs à prendre les nouvelles
+        v = hashlib.md5(b''.join(f.read_bytes() for f in sorted((OUT / 'captures/mini').glob('*')))).hexdigest()[:8]
+        h = OUT / 'index.html'; h.write_text(re.sub(r"IMGV='\w*'", f"IMGV='{v}'", h.read_text()))
         print(sum(len(r or []) for r in res), 'captures'); [print('ÉCHEC', *x) for x in bad]
 asyncio.run(main())
